@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اجتماع أولياء الأمور | سجل الحضور وتوثيق المقابلات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<style>
+  :root{
+    --navy:#123D62; --teal:#167AA4; --teal-hover:#116285;
+    --ice-bg:#E6F0F6; --footer-bg:#F0F5F8; --footer-text:#34556B;
+    --border-color:#CBD8E2; --zebra:#F8FBFD;
+    --danger:#C0392B; --success:#1E8449; --amber:#B9770E;
+  }
+  *{box-sizing:border-box;font-family:'Cairo',sans-serif;}
+  body{margin:0;padding:20px;background:#EEF3F7;color:#1A2530;}
+  .container{max-width:1520px;margin:0 auto;background:#FFF;border-radius:10px;
+    box-shadow:0 6px 24px rgba(18,61,98,.12);overflow:hidden;border:1px solid var(--border-color);}
+  .toolbar{background:#F4F8FB;padding:14px 24px;border-bottom:1px solid var(--border-color);
+    display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}
+  .toolbar-group{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+  .btn{border:none;border-radius:6px;padding:9px 16px;font-size:13.5px;font-weight:700;
+    cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:all .2s;}
+  .btn-primary{background:var(--navy);color:#fff;} .btn-primary:hover{background:#0C2A44;}
+  .btn-teal{background:var(--teal);color:#fff;} .btn-teal:hover{background:var(--teal-hover);}
+  .btn-success{background:var(--success);color:#fff;} .btn-success:hover{background:#166638;}
+  .btn-outline{background:#fff;color:var(--navy);border:1.5px solid var(--navy);}
+  .btn-outline:hover{background:var(--ice-bg);}
+  .btn-danger-outline{background:#fff;color:var(--danger);border:1.5px solid #E6B0AA;
+    padding:5px 10px;font-size:12px;}
+  .badge-info{font-size:12.5px;color:var(--navy);background:var(--ice-bg);
+    padding:6px 12px;border-radius:6px;font-weight:600;}
+  .sheet-header{background:var(--navy);color:#FFF;text-align:center;padding:16px;font-size:21px;font-weight:800;}
+  .sheet-subheader{background:var(--ice-bg);color:var(--navy);text-align:center;padding:9px 16px;
+    font-size:15px;font-weight:700;border-bottom:1px solid var(--border-color);}
+  .sheet-subheader input{background:transparent;border:none;border-bottom:1px dashed var(--navy);
+    color:var(--navy);font-weight:700;font-size:15px;text-align:center;width:240px;outline:none;}
+  .meta-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 28px;
+    padding:18px 24px;border-bottom:2px solid var(--ice-bg);}
+  .meta-item{display:flex;align-items:center;gap:12px;}
+  .meta-item label{min-width:155px;font-weight:700;font-size:14px;color:var(--navy);}
+  .meta-item input,.meta-item select{flex:1;padding:8px 12px;border:1px solid var(--border-color);
+    border-radius:6px;font-size:14px;background:#FAFBFD;}
+  .meta-item input:focus,.meta-item select:focus{border-color:var(--teal);background:#FFF;outline:none;}
+  .quick-bar{padding:10px 24px;background:#F9FBFD;border-bottom:1px solid var(--border-color);
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;}
+  .quick-bar span{font-weight:700;color:var(--navy);}
+  .table-wrapper{width:100%;overflow-x:auto;padding:16px 24px;}
+  table{width:100%;border-collapse:collapse;min-width:1420px;}
+  thead th{background:var(--teal);color:#FFF;font-weight:700;font-size:13px;padding:12px 8px;
+    text-align:center;border:1px solid #12668A;white-space:normal;line-height:1.3;}
+  tbody tr:nth-child(even){background:var(--zebra);}
+  tbody tr:hover{background:#EDF6FB;}
+  tbody td{border:1px solid var(--border-color);padding:6px;vertical-align:top;}
+  td.col-num{width:42px;text-align:center;font-weight:700;color:var(--navy);background:#F4F8FB;}
+  td.col-student{width:170px;} td.col-class{width:90px;}
+  td.col-attendee{width:100px;} td.col-case{width:190px;}
+  td.col-points{width:200px;}
+  td.col-rec{width:230px;} td.col-follow{width:100px;text-align:center;}
+  td.col-action{width:190px;} td.col-del{width:42px;text-align:center;}
+  .cell-input,.cell-select,.cell-textarea{width:100%;border:1px solid transparent;background:transparent;
+    padding:6px 7px;font-size:12.5px;border-radius:4px;color:#1A2530;}
+  .cell-input:focus,.cell-select:focus,.cell-textarea:focus{border-color:var(--teal);background:#FFF;
+    outline:none;box-shadow:0 0 0 2px rgba(22,122,164,.12);}
+  .cell-select{border:1px solid #DCE6EE;background:#FDFEFF;}
+  .cell-textarea{resize:vertical;min-height:52px;line-height:1.4;border:1px solid #E2EAF1;background:#FDFEFF;}
+  .case-select{font-weight:700;color:var(--navy);background:var(--ice-bg);
+    border:1px solid #B8D0E0;cursor:pointer;}
+  .multi-select{width:100%;min-height:70px;font-size:12px;border:1px solid #E2EAF1;border-radius:4px;
+    background:#FDFEFF;padding:4px;}
+  .multi-select option{padding:3px 5px;}
+  .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;}
+  .chip{background:var(--ice-bg);color:var(--navy);font-size:10.5px;font-weight:700;
+    padding:2px 6px;border-radius:10px;display:inline-flex;align-items:center;gap:4px;}
+  .chip button{background:none;border:none;color:var(--danger);cursor:pointer;font-weight:800;font-size:11px;padding:0;}
+  .custom-input{display:none;width:100%;margin-top:4px;padding:4px 6px;font-size:12px;
+    border:1px dashed var(--teal);border-radius:4px;background:#FFF;}
+  .custom-input.show{display:block;}
+  .follow-yes{background:#FDEDEC !important;color:#A93226 !important;font-weight:700;}
+  .follow-no{background:#EAFAF1 !important;color:#1E8449 !important;font-weight:700;}
+  .follow-progress{background:#FEF5E7 !important;color:#B9770E !important;font-weight:700;}
+  .sheet-footer{background:var(--footer-bg);color:var(--footer-text);padding:12px 24px;
+    font-size:13px;font-weight:600;border-top:1px solid var(--border-color);text-align:right;}
+  .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(18,61,98,.55);
+    z-index:1000;align-items:center;justify-content:center;padding:16px;}
+  .modal{background:#FFF;width:100%;max-width:650px;border-radius:10px;overflow:hidden;
+    box-shadow:0 12px 32px rgba(0,0,0,.22);}
+  .modal-header{background:var(--navy);color:#FFF;padding:14px 20px;font-weight:700;font-size:16px;
+    display:flex;justify-content:space-between;align-items:center;}
+  .modal-body{padding:20px;}
+  .modal-body p{margin-top:0;font-size:13.5px;color:#34495E;line-height:1.6;}
+  .modal-body textarea{width:100%;height:180px;padding:10px;border:1px solid var(--border-color);
+    border-radius:6px;font-size:13.5px;line-height:1.6;}
+  .modal-footer{padding:12px 20px;background:#F4F8FB;display:flex;justify-content:flex-end;gap:10px;}
+  @media print{
+    .toolbar,.quick-bar,.col-del,.no-print{display:none !important;}
+    body{background:#FFF;padding:0;} .container{box-shadow:none;border:none;}
+    .cell-input,.cell-select,.cell-textarea,.multi-select{border:none;padding:2px;background:transparent !important;}
+    .chips{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="toolbar no-print">
+    <div class="toolbar-group">
+      <label class="btn btn-teal">📂 استيراد الطلاب من Excel
+        <input type="file" id="excelStudentInput" accept=".xlsx,.xls,.csv" style="display:none" onchange="importStudentsFromExcel(event)">
+      </label>
+      <button class="btn btn-outline" onclick="openPasteModal()">📋 لصق قائمة الطلاب</button>
+      <span class="badge-info" id="studentCountBadge">الطلاب: 0</span>
+    </div>
+    <div class="toolbar-group">
+      <button class="btn btn-primary" onclick="addRow()">➕ إضافة صف</button>
+      <button class="btn btn-outline" onclick="window.print()">🖨️ طباعة</button>
+      <button class="btn btn-success" onclick="exportToExcel()">📥 تصدير Excel</button>
+    </div>
+  </div>
+
+  <div class="sheet-header">اجتماع أولياء الأمور | سجل الحضور وتوثيق المقابلات</div>
+  <div class="sheet-subheader"><input type="text" id="meetingDate" value="الخميس، 3 ديسمبر 2026م"></div>
+
+  <div class="meta-grid">
+    <div class="meta-item"><label>اسم المعلم / المعلمة:</label>
+      <input type="text" id="teacherName" placeholder="اكتب اسم المعلم..."></div>
+    <div class="meta-item"><label>المادة الدراسية:</label>
+      <select id="subjectName">
+        <option value="لغتي">لغتي</option>
+        <option value="الرياضيات">الرياضيات</option>
+        <option value="العلوم">العلوم</option>
+        <option value="الدراسات الإسلامية">الدراسات الإسلامية</option>
+        <option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
+        <option value="الاجتماعيات">الاجتماعيات</option>
+        <option value="المهارات الرقمية">المهارات الرقمية</option>
+        <option value="التربية الفنية">التربية الفنية</option>
+        <option value="التربية البدنية">التربية البدنية</option>
+      </select></div>
+    <div class="meta-item"><label>رئيس القسم / المنسق:</label>
+      <input type="text" id="coordinatorName" placeholder="اكتب اسم رئيس القسم..."></div>
+    <div class="meta-item"><label>الصفوف / الشعب:</label>
+      <input type="text" id="classesList" placeholder="مثال: الرابع (أ، ب) - الخامس (أ)"></div>
+  </div>
+
+  <div class="quick-bar no-print">
+    <span>💡 طريقة العمل:</span>
+    اختر اسم الطالب ← يُعبّأ صفّه. اختر <b>ملاحظة اللقاء</b> من العمود المخصص ← تُقترح التوصيات والإجراءات تلقائياً.
+    يمكنك اختيار أكثر من توصية بالضغط على Ctrl أثناء التحديد. خيار <b>"توصية مخصصة"</b> يفتح خانة كتابة حرة.
+  </div>
+
+  <datalist id="studentsDatalist"></datalist>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>م</th>
+          <th>اسم الطالب / الطالبة</th>
+          <th>الصف / الشعبة</th>
+          <th>من حضر اللقاء</th>
+          <th>ملاحظة اللقاء (اختر)</th>
+          <th>ما تم الحديث عنه</th>
+          <th>التوصيات المتفق عليها (اختيار متعدد)</th>
+          <th>هل يلزم متابعة؟</th>
+          <th>الإجراء المتفق عليه</th>
+          <th class="col-del no-print">حذف</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="sheet-footer">
+    وثيقة عمل تربوية — تُدوّن فيها الملاحظات بصياغة موضوعية بنّاءة، وتُحفظ بسرية بين المدرسة والأسرة.
+  </div>
+</div>
+
+<div class="modal-backdrop" id="pasteModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span>لصق قائمة الطلاب والشعب</span>
+      <button onclick="closePasteModal()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">✖</button>
+    </div>
+    <div class="modal-body">
+      <p>الصق أسماء الطلاب (كل طالب في سطر). افصل الاسم عن الصف/الشعبة بـ <b>Tab</b> أو شرطة <code>-</code>:</p>
+      <textarea id="pasteTextarea" placeholder="أحمد محمد العتيبي - رابع / أ&#10;سعود خالد الغامدي - رابع / ب"></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closePasteModal()">إلغاء</button>
+      <button class="btn btn-teal" onclick="processPastedStudents()">اعتماد القائمة</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* =========================================================
+     الحالات بصياغة وصفية غير اتهامية
+     كل حالة: ملاحظة + نقاط مقترحة + توصيات + إجراء + متابعة
+     ========================================================= */
+  const CASES = [
+    { id:"k1", group:"جوانب إيجابية",
+      label:"مستوى دراسي متميز وانتظام",
+      points:"أُشيد بمستوى الطالب في مهارات القراءة والكتابة، وتفاعله الإيجابي داخل الحصة، وانتظامه في أداء المهام.",
+      recs:["الاستمرار على النهج نفسه","قراءة إثرائية حرة","المشاركة في الأنشطة اللغوية والإذاعة","ترشيحه لبرامج المتفوقين"],
+      follow:"لا",
+      actions:["تكريم الطالب ضمن المتفوقين","إشراكه في الأنشطة الإثرائية","إبلاغ الأسرة بمواطن التميز"] },
+
+    { id:"k2", group:"جوانب إيجابية",
+      label:"قدرات جيدة تحتاج إلى انتظام",
+      points:"أظهر الطالب قدرات جيدة في بعض المهارات، ويستفيد من تنظيم وقت المذاكرة والمراجعة الدورية.",
+      recs:["جدول مراجعة أسبوعي","تقسيم المهام إلى خطوات قصيرة","تعزيز الجهد لا النتيجة فقط","متابعة أسرية ودّية"],
+      follow:"نعم",
+      actions:["متابعة أسبوعية للأداء","تكليفه بمهام إثرائية مناسبة","تغذية راجعة دورية من المعلم"] },
+
+    { id:"k3", group:"مهارات القراءة",
+      label:"يستفيد من تدريب القراءة الجهرية",
+      points:"لوحظ أن الطالب يستفيد من التدريب المنتظم على القراءة الجهرية، ويحتاج إلى وقت إضافي في نطق بعض الكلمات.",
+      recs:["قراءة جهرية 15 دقيقة يومياً","القراءة من نصوص قصيرة محببة","تصحيح النطق بهدوء","الاستماع لنماذج قرائية"],
+      follow:"نعم",
+      actions:["تزويد الأسرة بنصوص قرائية مناسبة","تقييم التحسن بعد أسبوعين","جلسة دعم قرائي قصيرة داخل الصف"] },
+
+    { id:"k4", group:"مهارات الكتابة",
+      label:"يستفيد من تدريب الإملاء",
+      points:"تظهر الحاجة إلى تدريب منتظم على الإملاء، خاصة في مواضع التاء المربوطة والمفتوحة وهمزتي الوصل والقطع.",
+      recs:["تدريب إملائي قصير يومياً","مراجعة الأخطاء فور وقوعها","استخدام كراسة إملاء موحدة","تعزيز التقدم ولو كان بسيطاً"],
+      follow:"نعم",
+      actions:["إرسال قائمة كلمات أسبوعية للأسرة","متابعة دفتر الإملاء أسبوعياً","جلسة تصحيح فردية عند الحاجة"] },
+
+    { id:"k5", group:"مهارات الكتابة",
+      label:"يستفيد من تدريب التعبير الكتابي",
+      points:"يتحسن الطالب في بناء الفقرة عندما يكتب عن موضوعات مألوفة، ويحتاج إلى تدريب على تنظيم الأفكار.",
+      recs:["كتابة فقرة قصيرة يومياً","قراءة نصوص متنوعة","مخطط بسيط قبل الكتابة","تعزيز المفردات الجديدة"],
+      follow:"نعم",
+      actions:["تكليفه بتدريبات تعبيرية متدرجة","تغذية راجعة مكتوبة من المعلم","متابعة أسرية ودّية"] },
+
+    { id:"k6", group:"مهارات الكتابة",
+      label:"يستفيد من تدريب الخط وتنظيم الدفتر",
+      points:"يظهر تحسن في الخط عند الكتابة المتأنية، ويحتاج إلى متابعة في ترتيب الدفتر والكتابة على السطر.",
+      recs:["تدريب على كراسة النسخ","الكتابة على السطر ببطء","ترتيب الدفتر أسبوعياً","تعزيز الالتزام"],
+      follow:"لا",
+      actions:["تكليفه بفقرات نسخ قصيرة","تغذية راجعة مستمرة حول الخط","مراجعة الدفتر دورياً"] },
+
+    { id:"k7", group:"المشاركة الصفية",
+      label:"يحتاج إلى تشجيع على المشاركة",
+      points:"لدى الطالب أفكار جيدة، ويستفيد من التشجيع والتحضير المسبق للدرس ليكون أكثر استعداداً للمشاركة.",
+      recs:["التحضير المسبق للدرس","تشجيع الأسئلة البسيطة","تعزيز المحاولة","العمل التعاوني"],
+      follow:"نعم",
+      actions:["إشراكه تدريجياً في الأنشطة","تعزيز المشاركة داخل الصف","متابعة أسرية ودّية"] },
+
+    { id:"k8", group:"المشاركة الصفية",
+      label:"يستفيد من تنظيم وقت المذاكرة",
+      points:"يظهر الطالب تركيزاً أفضل عندما تُقسَّم المهام إلى فترات قصيرة، ويحتاج إلى بيئة دراسة منظمة.",
+      recs:["مذاكرة على فترات قصيرة","إبعاد المشتتات أثناء الدراسة","نوم مبكر منتظم","جدول مهام بسيط"],
+      follow:"نعم",
+      actions:["متابعة أسرية لتنظيم الوقت","تقسيم المهام داخل الصف","تنسيق مع المرشد الطلابي عند الحاجة"] },
+
+    { id:"k9", group:"المشاركة الصفية",
+      label:"يستفيد من قواعد عمل واضحة",
+      points:"يستجيب الطالب بشكل أفضل عندما تكون التوقعات والقواعد واضحة في البيت والصف، مع تعزيز فوري للسلوك المرغوب.",
+      recs:["الاتفاق على قواعد واضحة","تعزيز فوري للسلوك الإيجابي","تذكير هادئ بدل التوبيخ","قدوة من الأسرة"],
+      follow:"نعم",
+      actions:["خطة تعزيز سلوكي مشتركة","متابعة أسبوعية مع الأسرة","إشراك المرشد الطلابي عند الحاجة"] },
+
+    { id:"k10", group:"المهام المنزلية",
+      label:"يستفيد من تنظيم متابعة المهام",
+      points:"يؤدي الطالب مهامه بشكل أفضل عندما تكون المتابعة الأسرية منتظمة، ويحتاج إلى وقت ثابت للمذاكرة.",
+      recs:["وقت ثابت للمذاكرة يومياً","توقيع ولي الأمر على دفتر المهام","تقسيم المهمة إلى خطوات","تعزيز الالتزام"],
+      follow:"نعم",
+      actions:["متابعة يومية لمدة أسبوعين","إبلاغ الأسرة بالتقدم","تنسيق مع المرشد الطلابي عند الحاجة"] },
+
+    { id:"k11", group:"الحضور والانتظام",
+      label:"الحضور يثرى التحصيل",
+      points:"الحضور المنتظم يسهم في استفادة الطالب من الدرس، وقد تحدث ظروف تستدعي التنسيق مع المدرسة مسبقاً.",
+      recs:["تنظيم مواعيد النوم","التواصل المبكر مع المدرسة","خطة بديلة للظروف الطارئة","متابعة أسرية ودّية"],
+      follow:"نعم",
+      actions:["توثيق التواصل مع الأسرة","إحالة للمرشد الطلابي عند الحاجة","متابعة الانتظام أسبوعياً"] },
+
+    { id:"k12", group:"الدعم النفسي والاجتماعي",
+      label:"يستفيد من بيئة داعمة ومطمئنة",
+      points:"يظهر الطالب استجابة إيجابية عندما يجد بيئة مطمئنة، ويستفيد من الاستماع إليه والتعاون بين الأسرة والمدرسة.",
+      recs:["الاستماع للطالب دون مقاطعة","بيئة منزلية مطمئنة","تواصل مستمر مع المدرسة","تعزيز الثقة بالنفس"],
+      follow:"نعم",
+      actions:["إحالة للمرشد الطلابي","متابعة الحالة بالتنسيق مع الأسرة","توفير بيئة صفية داعمة"] }
+  ];
+
+  const ATTENDEE_OPTIONS = ["ولي الأمر (الأب)","والدة الطالب","الأب والأم معاً","أخ / قريب","ولي أمر آخر"];
+  const FOLLOW_OPTIONS = [
+    { v:"لا", label:"لا" },
+    { v:"نعم", label:"نعم" },
+    { v:"قيد المتابعة", label:"قيد المتابعة" }
+  ];
+  const CUSTOM_REC_ID = "__custom__";
+  const CUSTOM_ACTION_ID = "__custom_action__";
+
+  let studentsDB = [];
+  const STORAGE_KEY = 'meeting_record_v3';
+
+  window.addEventListener('DOMContentLoaded', () => {
+    loadFromStorage();
+    if (!document.querySelector('#tableBody tr')) for (let i=0;i<10;i++) addRow();
+    updateStudentsDatalist();
+    bindPersistence();
+  });
+
+  /* ---------- بناء القوائم ---------- */
+  function buildCaseOptions() {
+    const groups = {};
+    CASES.forEach(c => (groups[c.group] ||= []).push(c));
+    let html = '<option value="">— اختر ملاحظة اللقاء —</option>';
+    for (const g in groups) {
+      html += `<optgroup label="${g}">`;
+      groups[g].forEach(c => html += `<option value="${c.id}">${c.label}</option>`);
+      html += '</optgroup>';
+    }
+    return html;
+  }
+
+  function buildRecOptions(caseId) {
+    const c = CASES.find(x => x.id === caseId);
+    const list = c ? c.recs : [];
+    let html = list.map((r,i) => `<option value="${r}">${r}</option>`).join('');
+    html += `<option value="${CUSTOM_REC_ID}">✎ توصية مخصصة...</option>`;
+    return html;
+  }
+
+  function buildActionOptions(caseId) {
+    const c = CASES.find(x => x.id === caseId);
+    const list = c ? c.actions : [];
+    let html = list.map(a => `<option value="${a}">${a}</option>`).join('');
+    html += `<option value="${CUSTOM_ACTION_ID}">✎ إجراء مخصص...</option>`;
+    return html;
+  }
+
+  function buildFollowOptions() {
+    return FOLLOW_OPTIONS.map(o => `<option value="${o.v}">${o.label}</option>`).join('');
+  }
+
+  function updateStudentsDatalist() {
+    const dl = document.getElementById('studentsDatalist');
+    dl.innerHTML = '';
+    studentsDB.forEach(st => {
+      const opt = document.createElement('option');
+      opt.value = st.name;
+      if (st.grade) opt.label = st.grade;
+      dl.appendChild(opt);
+    });
+    document.getElementById('studentCountBadge').textContent = `الطلاب: ${studentsDB.length}`;
+  }
+
+  /* ---------- إضافة صف ---------- */
+  function addRow(prefill = {}) {
+    const tbody = document.getElementById('tableBody');
+    const tr = document.createElement('tr');
+    const attendeeHtml = ATTENDEE_OPTIONS.map(o => `<option value="${o}">${o}</option>`).join('');
+
+    tr.innerHTML = `
+      <td class="col-num"></td>
+      <td class="col-student"><input type="text" class="cell-input student-name" list="studentsDatalist"
+        placeholder="اختر أو اكتب الاسم..." value="${prefill.name||''}" oninput="onStudentSelect(this)"></td>
+      <td class="col-class"><input type="text" class="cell-input student-class"
+        placeholder="الصف/الشعبة" value="${prefill.grade||''}"></td>
+      <td class="col-attendee"><select class="cell-select attendee-select">
+        <option value="">— اختر —</option>${attendeeHtml}
+      </select></td>
+      <td class="col-case"><select class="cell-select case-select" onchange="onCaseChange(this)">
+        ${buildCaseOptions()}
+      </select></td>
+      <td class="col-points"><textarea class="cell-textarea points-text" placeholder="ما تم الحديث عنه...">${prefill.points||''}</textarea></td>
+      <td class="col-rec">
+        <select class="multi-select rec-select" multiple size="4" onchange="onRecChange(this)">
+          ${buildRecOptions(prefill.caseId)}
+        </select>
+        <div class="chips rec-chips"></div>
+        <input type="text" class="custom-input rec-custom" placeholder="اكتب التوصية...">
+      </td>
+      <td class="col-follow"><select class="cell-select follow-select" onchange="styleFollowSelect(this)">
+        ${buildFollowOptions()}
+      </select></td>
+      <td class="col-action">
+        <select class="multi-select action-select" multiple size="4" onchange="onActionChange(this)">
+          ${buildActionOptions(prefill.caseId)}
+        </select>
+        <div class="chips action-chips"></div>
+        <input type="text" class="custom-input action-custom" placeholder="اكتب الإجراء...">
+      </td>
+      <td class="col-del no-print"><button class="btn btn-danger-outline" onclick="deleteRow(this)">✖</button></td>
+    `;
+    tbody.appendChild(tr);
+
+    // استرجاع الحقول المحفوظة
+    if (prefill.attendee) tr.querySelector('.attendee-select').value = prefill.attendee;
+    if (prefill.caseId) tr.querySelector('.case-select').value = prefill.caseId;
+    const fs = tr.querySelector('.follow-select');
+    if (prefill.follow) fs.value = prefill.follow;
+    styleFollowSelect(fs);
+
+    // إعادة تحديد التوصيات والإجراءات المحفوظة
+    if (Array.isArray(prefill.recs)) {
+      const sel = tr.querySelector('.rec-select');
+      Array.from(sel.options).forEach(o => { if (prefill.recs.includes(o.value)) o.selected = true; });
+      if (prefill.recCustom) { const c = tr.querySelector('.rec-custom'); c.value = prefill.recCustom; c.classList.add('show'); }
+      renderChips(sel.closest('td'));
+    }
+    if (Array.isArray(prefill.actions)) {
+      const sel = tr.querySelector('.action-select');
+      Array.from(sel.options).forEach(o => { if (prefill.actions.includes(o.value)) o.selected = true; });
+      if (prefill.actionCustom) { const c = tr.querySelector('.action-custom'); c.value = prefill.actionCustom; c.classList.add('show'); }
+      renderChips(sel.closest('td'));
+    }
+    renumberRows();
+  }
+
+  function deleteRow(btn) {
+    const tb = document.getElementById('tableBody');
+    if (tb.rows.length <= 1) return;
+    btn.closest('tr').remove();
+    renumberRows(); saveToStorage();
+  }
+
+  function renumberRows() {
+    document.querySelectorAll('#tableBody tr').forEach((tr, i) => {
+      const n = tr.querySelector('.student-name').value.trim();
+      tr.querySelector('.col-num').textContent = n ? (i+1) : '';
+    });
+  }
+
+  function onStudentSelect(input) {
+    renumberRows();
+    const found = studentsDB.find(s => s.name === input.value.trim());
+    if (found && found.grade) input.closest('tr').querySelector('.student-class').value = found.grade;
+  }
+
+  /* ---------- عند تغيير ملاحظة اللقاء ---------- */
+  function onCaseChange(sel) {
+    const c = CASES.find(x => x.id === sel.value);
+    if (!c) return;
+    const tr = sel.closest('tr');
+    tr.querySelector('.points-text').value = c.points;
+    tr.querySelector('.follow-select').value = c.follow;
+    styleFollowSelect(tr.querySelector('.follow-select'));
+
+    // إعادة بناء قوائم التوصيات والإجراءات
+    const recSel = tr.querySelector('.rec-select');
+    const actSel = tr.querySelector('.action-select');
+    recSel.innerHTML = buildRecOptions(c.id);
+    actSel.innerHTML = buildActionOptions(c.id);
+
+    // تحديد افتراضي: أول توصية + أول إجراء
+    if (recSel.options.length) recSel.options[0].selected = true;
+    if (actSel.options.length) actSel.options[0].selected = true;
+
+    // إخفاء حقول مخصصة سابقة
+    tr.querySelector('.rec-custom').classList.remove('show');
+    tr.querySelector('.rec-custom').value = '';
+    tr.querySelector('.action-custom').classList.remove('show');
+    tr.querySelector('.action-custom').value = '';
+
+    renderChips(recSel.closest('td'));
+    renderChips(actSel.closest('td'));
+    saveToStorage();
+  }
+
+  /* ---------- اختيار التوصيات ---------- */
+  function onRecChange(sel) {
+    const td = sel.closest('td');
+    const custom = td.querySelector('.rec-custom');
+    const hasCustom = Array.from(sel.selectedOptions).some(o => o.value === CUSTOM_REC_ID);
+    custom.classList.toggle('show', hasCustom);
+    if (!hasCustom) custom.value = '';
+    renderChips(td);
+    saveToStorage();
+  }
+
+  function onActionChange(sel) {
+    const td = sel.closest('td');
+    const custom = td.querySelector('.action-custom');
+    const hasCustom = Array.from(sel.selectedOptions).some(o => o.value === CUSTOM_ACTION_ID);
+    custom.classList.toggle('show', hasCustom);
+    if (!hasCustom) custom.value = '';
+    renderChips(td);
+    saveToStorage();
+  }
+
+  function renderChips(td) {
+    const sel = td.querySelector('select.multi-select');
+    const chips = td.querySelector('.chips');
+    if (!sel || !chips) return;
+    chips.innerHTML = '';
+    Array.from(sel.selectedOptions).forEach(o => {
+      if (o.value === CUSTOM_REC_ID || o.value === CUSTOM_ACTION_ID) return;
+      const chip = document.createElement('span');
+      chip.className = 'chip';
+      chip.textContent = o.value;
+      chips.appendChild(chip);
+    });
+  }
+
+  function styleFollowSelect(sel) {
+    sel.classList.remove('follow-yes','follow-no','follow-progress');
+    if (sel.value === 'نعم') sel.classList.add('follow-yes');
+    else if (sel.value === 'لا') sel.classList.add('follow-no');
+    else if (sel.value === 'قيد المتابعة') sel.classList.add('follow-progress');
+  }
+
+  /* ---------- استيراد / لصق ---------- */
+  function importStudentsFromExcel(event) {
+    const file = event.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const data = new Uint8Array(e.target.result);
+      const wb = XLSX.read(data, { type:'array' });
+      const sheet = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(sheet, { header:1, defval:'' });
+      let added = 0;
+      const ignore = ['اسم الطالب','الاسم','الطالب','م','الرقم','الصف','الشعبة','الفصل'];
+      rows.forEach(row => {
+        const cells = row.map(c => String(c).trim()).filter(c => c !== '');
+        if (!cells.length) return;
+        let name='', grade='';
+        if (/^\d+$/.test(cells[0]) && cells.length >= 2) { name = cells[1]; grade = cells[2]||''; }
+        else { name = cells[0]; grade = cells[1]||''; }
+        if (!name || ignore.some(w => name.includes(w))) return;
+        if (!studentsDB.some(s => s.name === name)) { studentsDB.push({ name, grade }); added++; }
+      });
+      updateStudentsDatalist(); saveToStorage();
+      alert(`تم استيراد ${added} طالباً.`); event.target.value = '';
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  function openPasteModal() { document.getElementById('pasteModal').style.display='flex'; }
+  function closePasteModal() { document.getElementById('pasteModal').style.display='none'; }
+  function processPastedStudents() {
+    const txt = document.getElementById('pasteTextarea').value.trim(); if (!txt) return;
+    const lines = txt.split(/\r?\n/); let added = 0;
+    lines.forEach(line => {
+      const t = line.trim(); if (!t) return;
+      const parts = t.includes('\t') ? t.split('\t') : t.split(/\s*[-–|]\s*/);
+      const name = (parts[0]||'').trim(), grade = (parts[1]||'').trim();
+      if (name && !studentsDB.some(s => s.name === name)) { studentsDB.push({ name, grade }); added++; }
+    });
+    updateStudentsDatalist(); saveToStorage();
+    document.getElementById('pasteTextarea').value='';
+    closePasteModal();
+    alert(`تمت إضافة ${added} طالباً.`);
+  }
+
+  /* ---------- الحفظ ---------- */
+  function bindPersistence() {
+    ['teacherName','subjectName','coordinatorName','classesList','meetingDate'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.addEventListener('input', saveToStorage); el.addEventListener('change', saveToStorage); }
+    });
+    const tb = document.getElementById('tableBody');
+    tb.addEventListener('input', saveToStorage);
+    tb.addEventListener('change', saveToStorage);
+  }
+
+  function collectRows() {
+    return Array.from(document.querySelectorAll('#tableBody tr')).map(tr => {
+      const recSel = tr.querySelector('.rec-select');
+      const actSel = tr.querySelector('.action-select');
+      const recs = Array.from(recSel.selectedOptions).map(o => o.value).filter(v => v !== CUSTOM_REC_ID);
+      const actions = Array.from(actSel.selectedOptions).map(o => o.value).filter(v => v !== CUSTOM_ACTION_ID);
+      return {
+        name: tr.querySelector('.student-name').value,
+        grade: tr.querySelector('.student-class').value,
+        attendee: tr.querySelector('.attendee-select').value,
+        caseId: tr.querySelector('.case-select').value,
+        points: tr.querySelector('.points-text').value,
+        recs, recCustom: tr.querySelector('.rec-custom').value,
+        actions, actionCustom: tr.querySelector('.action-custom').value,
+        follow: tr.querySelector('.follow-select').value
+      };
+    });
+  }
+
+  function saveToStorage() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        meta: {
+          teacherName: document.getElementById('teacherName').value,
+          subjectName: document.getElementById('subjectName').value,
+          coordinatorName: document.getElementById('coordinatorName').value,
+          classesList: document.getElementById('classesList').value,
+          meetingDate: document.getElementById('meetingDate').value
+        },
+        students: studentsDB,
+        rows: collectRows()
+      }));
+    } catch(e) { console.warn(e); }
+  }
+
+  function loadFromStorage() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY); if (!raw) return;
+      const d = JSON.parse(raw);
+      if (d.meta) ['teacherName','subjectName','coordinatorName','classesList','meetingDate'].forEach(k => {
+        const el = document.getElementById(k);
+        if (el && d.meta[k] != null) el.value = d.meta[k];
+      });
+      if (Array.isArray(d.students)) studentsDB = d.students;
+      if (Array.isArray(d.rows) && d.rows.length) {
+        document.getElementById('tableBody').innerHTML = '';
+        d.rows.forEach(r => addRow(r));
+      }
+    } catch(e) { console.warn(e); }
+  }
+
+  /* ---------- تصدير Excel ---------- */
+  function exportToExcel() {
+    const wb = XLSX.utils.book_new();
+    if (!wb.Workbook) wb.Workbook = {};
+    wb.Workbook.Views = [{ RTL:true }];
+
+    const meta = {
+      date: document.getElementById('meetingDate').value || 'الخميس، 3 ديسمبر 2026م',
+      teacher: document.getElementById('teacherName').value || '',
+      subject: document.getElementById('subjectName').value || '',
+      coordinator: document.getElementById('coordinatorName').value || '',
+      classes: document.getElementById('classesList').value || ''
+    };
+
+    const sTitle = { font:{name:"Cairo",sz:16,bold:true,color:{rgb:"FFFFFF"}}, fill:{fgColor:{rgb:"123D62"}},
+      alignment:{horizontal:"center",vertical:"center"} };
+    const sSub = { font:{name:"Cairo",sz:11,bold:true,color:{rgb:"123D62"}}, fill:{fgColor:{rgb:"E6F0F6"}},
+      alignment:{horizontal:"center",vertical:"center"} };
+    const sLabel = { font:{name:"Cairo",sz:11,bold:true,color:{rgb:"123D62"}},
+      alignment:{horizontal:"right",vertical:"center"} };
+    const sVal = { font:{name:"Cairo",sz:11,color:{rgb:"1A2530"}},
+      alignment:{horizontal:"right",vertical:"center"},
+      border:{bottom:{style:"thin",color:{rgb:"CBD8E2"}}} };
+    const sHead = { font:{name:"Cairo",sz:10,bold:true,color:{rgb:"FFFFFF"}},
+      fill:{fgColor:{rgb:"167AA4"}},
+      alignment:{horizontal:"center",vertical:"center",wrapText:true},
+      border:{ top:{style:"thin",color:{rgb:"123D62"}}, bottom:{style:"thin",color:{rgb:"123D62"}},
+        left:{style:"thin",color:{rgb:"123D62"}}, right:{style:"thin",color:{rgb:"123D62"}} } };
+    const sFoot = { font:{name:"Cairo",sz:10,bold:true,color:{rgb:"34556B"}},
+      fill:{fgColor:{rgb:"F0F5F8"}}, alignment:{horizontal:"right",vertical:"center"} };
+
+    const ws = [];
+    ws.push([{v:"اجتماع أولياء الأمور | سجل الحضور وتوثيق المقابلات",s:sTitle},"","","","","","","",""]);
+    ws.push([{v:meta.date,s:sSub},"","","","","","","",""]);
+    ws.push(["","","","","","","","",""]);
+    ws.push([{v:"اسم المعلم / المعلمة",s:sLabel},{v:meta.teacher,s:sVal},"","",
+             {v:"المادة الدراسية",s:sLabel},{v:meta.subject,s:sVal},"","",
+             {v:"رئيس القسم / المنسق",s:sLabel},{v:meta.coordinator,s:sVal}]);
+    ws.push([{v:"الصفوف / الشعب",s:sLabel},{v:meta.classes,s:sVal},"","","","","","",""]);
+    ws.push(["","","","","","","","",""]);
+    const headers = ["م","اسم الطالب / الطالبة","الصف / الشعبة","من حضر اللقاء",
+      "ملاحظة اللقاء","ما تم الحديث عنه","التوصيات المتفق عليها","هل يلزم متابعة؟","الإجراء المتفق عليه"];
+    ws.push(headers.map(h => ({v:h,s:sHead})));
+
+    const filled = collectRows().filter(r =>
+      r.name || r.points || (r.recs && r.recs.length) || (r.actions && r.actions.length) || r.recCustom || r.actionCustom);
+    const total = Math.max(filled.length, 20);
+    const heights = [{hpt:32},{hpt:26},{hpt:14},{hpt:25},{hpt:25},{hpt:14},{hpt:40}];
+
+    for (let i=0;i<total;i++) {
+      const it = filled[i] || { name:"",grade:"",attendee:"",caseId:"",points:"",
+        recs:[],recCustom:"",actions:[],actionCustom:"",follow:"" };
+      const rn = i + 8;
+      const rf = (i%2===1) ? {fgColor:{rgb:"F8FBFD"}} : {fgColor:{rgb:"FFFFFF"}};
+      const b = { top:{style:"thin",color:{rgb:"CBD8E2"}},bottom:{style:"thin",color:{rgb:"CBD8E2"}},
+        left:{style:"thin",color:{rgb:"CBD8E2"}},right:{style:"thin",color:{rgb:"CBD8E2"}} };
+      const sC = { font:{name:"Cairo",sz:10,color:{rgb:"1A2530"}}, fill:rf,
+        alignment:{horizontal:"center",vertical:"center",wrapText:true}, border:b };
+      const sR = { font:{name:"Cairo",sz:10,color:{rgb:"1A2530"}}, fill:rf,
+        alignment:{horizontal:"right",vertical:"center",wrapText:true}, border:b };
+      let sF = {...sC};
+      if (it.follow === "نعم") sF = { font:{name:"Cairo",sz:10,bold:true,color:{rgb:"A93226"}},
+        fill:{fgColor:{rgb:"FDEDEC"}}, alignment:{horizontal:"center",vertical:"center"}, border:b };
+      else if (it.follow === "لا") sF = { font:{name:"Cairo",sz:10,bold:true,color:{rgb:"1E8449"}},
+        fill:{fgColor:{rgb:"EAFAF1"}}, alignment:{horizontal:"center",vertical:"center"}, border:b };
+      else if (it.follow === "قيد المتابعة") sF = { font:{name:"Cairo",sz:10,bold:true,color:{rgb:"B9770E"}},
+        fill:{fgColor:{rgb:"FEF5E7"}}, alignment:{horizontal:"center",vertical:"center"}, border:b };
+
+      const caseLabel = (CASES.find(c => c.id === it.caseId) || {}).label || "";
+      const recsText = [...(it.recs||[]), it.recCustom].filter(Boolean).join(" • ");
+      const actionsText = [...(it.actions||[]), it.actionCustom].filter(Boolean).join(" • ");
+
+      ws.push([
+        { t:"n", f:`IF(B${rn}="","",ROW()-7)`, v: it.name ? (i+1) : "", s:sC },
+        { v:it.name, s:sR }, { v:it.grade, s:sC }, { v:it.attendee, s:sC },
+        { v:caseLabel, s:sR }, { v:it.points, s:sR }, { v:recsText, s:sR },
+        { v:it.follow, s:sF }, { v:actionsText, s:sR }
+      ]);
+      heights.push({hpt:40});
+    }
+
+    ws.push(["","","","","","","","",""]); heights.push({hpt:14});
+    const fIdx = ws.length;
+    ws.push([{v:"وثيقة عمل تربوية — تُدوّن فيها الملاحظات بصياغة موضوعية بنّاءة، وتُحفظ بسرية بين المدرسة والأسرة.",s:sFoot},"","","","","","","",""]);
+    heights.push({hpt:30});
+
+    const sheet = XLSX.utils.aoa_to_sheet(ws);
+    sheet["!merges"] = [
+      {s:{r:0,c:0},e:{r:0,c:8}}, {s:{r:1,c:0},e:{r:1,c:8}},
+      {s:{r:3,c:1},e:{r:3,c:2}}, {s:{r:3,c:5},e:{r:3,c:7}},
+      {s:{r:4,c:1},e:{r:4,c:8}},
+      {s:{r:fIdx,c:0},e:{r:fIdx,c:8}}
+    ];
+    sheet["!cols"] = [{wch:7},{wch:32},{wch:14},{wch:16},{wch:26},{wch:40},{wch:42},{wch:14},{wch:32}];
+    sheet["!rows"] = heights;
+
+    XLSX.utils.book_append_sheet(wb, sheet, "Meeting Record");
+    XLSX.writeFile(wb, "سجل_اجتماع_أولياء_الأمور.xlsx");
+  }
+</script>
+</body>
+</html>
