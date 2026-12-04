@@ -15,7 +15,7 @@
   }
   *{box-sizing:border-box;font-family:'Cairo',sans-serif;}
   body{margin:0;padding:20px;background:#EEF3F7;color:#1A2530;}
-  .container{max-width:1600px;margin:0 auto;background:#FFF;border-radius:10px;
+  .container{max-width:1700px;margin:0 auto;background:#FFF;border-radius:10px;
     box-shadow:0 6px 24px rgba(18,61,98,.12);overflow:hidden;border:1px solid var(--border-color);}
   .toolbar{background:#F4F8FB;padding:14px 24px;border-bottom:1px solid var(--border-color);
     display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}
@@ -27,6 +27,7 @@
   .btn-success{background:var(--success);color:#fff;} .btn-success:hover{background:#166638;}
   .btn-outline{background:#fff;color:var(--navy);border:1.5px solid var(--navy);}
   .btn-outline:hover{background:var(--ice-bg);}
+  .btn-danger{background:var(--danger);color:#fff;} .btn-danger:hover{background:#922B21;}
   .btn-danger-outline{background:#fff;color:var(--danger);border:1.5px solid #E6B0AA;
     padding:5px 10px;font-size:12px;}
   .btn-sm{padding:4px 9px;font-size:11.5px;}
@@ -68,35 +69,42 @@
     display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;}
   .quick-bar span{font-weight:700;color:var(--navy);}
   .table-wrapper{width:100%;overflow-x:auto;padding:16px 24px;}
-  table{width:100%;border-collapse:collapse;min-width:1720px;}
+  table{width:100%;border-collapse:collapse;min-width:1700px;}
   thead th{background:var(--teal);color:#FFF;font-weight:700;font-size:13px;padding:12px 8px;
-    text-align:center;border:1px solid #12668A;white-space:normal;line-height:1.3;}
+    text-align:center;border:1px solid #12668A;white-space:normal;line-height:1.3;position:relative;}
+  thead th .th-pen{display:inline-block;margin-inline-start:4px;background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.5);border-radius:4px;color:#fff;cursor:pointer;
+    font-size:10px;padding:1px 4px;vertical-align:middle;}
+  thead th .th-pen:hover{background:rgba(255,255,255,.35);}
   tbody tr:nth-child(even){background:var(--zebra);}
   tbody tr:hover{background:#EDF6FB;}
+  tbody tr.row-highlight{background:#FFF6D5 !important;box-shadow:inset 0 0 0 2px #E0B106;}
   tbody td{border:1px solid var(--border-color);padding:6px;vertical-align:top;}
   td.col-num{width:42px;text-align:center;font-weight:700;color:var(--navy);background:#F4F8FB;}
-  td.col-student{width:190px;} td.col-class{width:120px;}
-  td.col-attendee{width:100px;} td.col-case{width:190px;}
-  td.col-points{width:200px;}
-  td.col-rec{width:230px;} td.col-follow{width:100px;text-align:center;}
-  td.col-action{width:190px;} td.col-notes{width:200px;}
+  td.col-student{width:210px;} td.col-class{width:130px;}
+  td.col-attendee{width:130px;} 
+  td.col-points{width:250px;}
+  td.col-rec{width:250px;} td.col-follow{width:180px;}
+  td.col-action{width:250px;} 
   td.col-del{width:42px;text-align:center;}
   .cell-input,.cell-select,.cell-textarea{width:100%;border:1px solid transparent;background:transparent;
     padding:6px 7px;font-size:12.5px;border-radius:4px;color:#1A2530;}
   .cell-input:focus,.cell-select:focus,.cell-textarea:focus{border-color:var(--teal);background:#FFF;
     outline:none;box-shadow:0 0 0 2px rgba(22,122,164,.12);}
   .cell-select{border:1px solid #DCE6EE;background:#FDFEFF;}
-  .cell-textarea{resize:vertical;min-height:52px;line-height:1.4;border:1px solid #E2EAF1;background:#FDFEFF;}
-  .case-select{font-weight:700;color:var(--navy);background:var(--ice-bg);
-    border:1px solid #B8D0E0;cursor:pointer;}
   .class-select{font-weight:700;color:var(--navy);background:#F0F7FC;
     border:1px solid #B8D0E0;cursor:pointer;}
-  .multi-select{width:100%;min-height:70px;font-size:12px;border:1px solid #E2EAF1;border-radius:4px;
+  .student-select{font-weight:700;color:var(--navy);background:#FDFEFF;
+    border:1px solid #B8D0E0;cursor:pointer;}
+  .student-select:disabled{background:#F5F5F5;color:#AAA;cursor:not-allowed;}
+  .student-search{width:100%;margin-bottom:4px;padding:4px 7px;font-size:11.5px;
+    border:1px solid #E2EAF1;border-radius:4px;background:#FFF;}
+  .multi-select{width:100%;min-height:90px;font-size:11.5px;border:1px solid #E2EAF1;border-radius:4px;
     background:#FDFEFF;padding:4px;}
   .multi-select option{padding:3px 5px;}
   .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;}
-  .chip{background:var(--ice-bg);color:var(--navy);font-size:10.5px;font-weight:700;
-    padding:2px 6px;border-radius:10px;display:inline-flex;align-items:center;gap:4px;}
+  .chip{background:var(--ice-bg);color:var(--navy);font-size:10px;font-weight:700;
+    padding:2px 6px;border-radius:10px;display:inline-flex;align-items:center;gap:4px;line-height:1.3;}
   .custom-input{display:none;width:100%;margin-top:4px;padding:4px 6px;font-size:12px;
     border:1px dashed var(--teal);border-radius:4px;background:#FFF;}
   .custom-input.show{display:block;}
@@ -118,33 +126,33 @@
   .modal-body textarea{width:100%;height:180px;padding:10px;border:1px solid var(--border-color);
     border-radius:6px;font-size:13.5px;line-height:1.6;}
   .modal-footer{padding:12px 20px;background:#F4F8FB;display:flex;justify-content:flex-end;gap:10px;}
-  .report-box{background:#F4F8FB;border:1px solid var(--border-color);border-radius:8px;
-    padding:12px 14px;font-size:13px;line-height:1.9;color:#2C3E50;max-height:300px;overflow:auto;}
-  .report-box b{color:var(--navy);}
-  .report-box .ok{color:var(--success);}
-  .report-box .warn{color:var(--amber);}
-  .report-box .err{color:var(--danger);}
-
-  /* ===== البحث بالحرف + الملاحظات ===== */
-  .student-search-wrap{position:relative;}
-  .student-name.searching{background:#FFFBE6;border-color:var(--amber);}
-  .search-results{
-    position:absolute;z-index:50;background:#FFF;border:1px solid var(--teal);
-    border-radius:6px;box-shadow:0 6px 18px rgba(18,61,98,.18);
-    max-height:220px;overflow:auto;min-width:240px;display:none;}
+  .list-editor-row{display:flex;gap:6px;margin-bottom:6px;align-items:center;}
+  .list-editor-row input{flex:1;margin:0 !important;padding:6px 9px !important;font-size:12.5px !important;}
+  .list-editor-row .del{background:#FDEDEC;border:1px solid #E6B0AA;color:var(--danger);
+    border-radius:5px;padding:5px 9px;cursor:pointer;font-weight:700;}
+  .list-editor-list{max-height:300px;overflow:auto;margin-bottom:10px;padding-inline-end:4px;}
+  .search-wrap{position:relative;}
+  .search-results{position:absolute;top:100%;inset-inline-start:0;background:#FFF;border:1px solid var(--border-color);
+    border-radius:6px;box-shadow:0 8px 20px rgba(0,0,0,.15);max-height:280px;overflow:auto;
+    z-index:50;min-width:320px;display:none;}
   .search-results.show{display:block;}
-  .search-results .sr-item{padding:7px 12px;font-size:12.5px;cursor:pointer;
-    border-bottom:1px solid #EEF3F7;color:#1A2530;display:flex;justify-content:space-between;gap:8px;}
-  .search-results .sr-item:hover,.search-results .sr-item.active{background:var(--ice-bg);}
-  .search-results .sr-item .sr-grade{font-size:10.5px;color:#7F8C8D;}
-  .search-results .sr-empty{padding:10px 12px;font-size:12px;color:#95A5A6;text-align:center;}
-  .notes-text{min-height:52px;border:1px solid #E2EAF1;background:#FFFDF5;}
-  .notes-text:focus{background:#FFF;}
-  .notes-badge{display:inline-block;font-size:9.5px;background:#FEF5E7;color:#B9770E;
-    border-radius:8px;padding:1px 6px;font-weight:700;margin-top:3px;}
+  .search-results .sr-item{padding:8px 12px;cursor:pointer;font-size:13px;border-bottom:1px solid #EEF3F7;
+    display:flex;justify-content:space-between;gap:8px;}
+  .search-results .sr-item:hover{background:var(--ice-bg);}
+  .search-results .sr-item .sr-cls{font-size:11px;color:#7F8C8D;}
+  .search-results .sr-empty{padding:10px 12px;font-size:12.5px;color:#7F8C8D;}
+  .cols-panel{position:absolute;background:#FFF;border:1px solid var(--border-color);border-radius:8px;
+    box-shadow:0 10px 24px rgba(0,0,0,.15);padding:10px;z-index:60;display:none;min-width:220px;}
+  .cols-panel.show{display:block;}
+  .cols-panel label{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;
+    color:var(--navy);padding:5px 4px;cursor:pointer;border-radius:4px;}
+  .cols-panel label:hover{background:var(--ice-bg);}
+  .toolbar .search-wrap input{padding:8px 12px;border:1.5px solid var(--navy);border-radius:6px;
+    font-size:13px;width:230px;background:#FFF;}
 
   @media print{
-    .toolbar,.quick-bar,.classes-bar,.col-del,.no-print,.search-results,.notes-badge{display:none !important;}
+    .toolbar,.quick-bar,.classes-bar,.col-del,.no-print,.search-results,.cols-panel,
+    .student-search,thead th .th-pen{display:none !important;}
     body{background:#FFF;padding:0;} .container{box-shadow:none;border:none;}
     .cell-input,.cell-select,.cell-textarea,.multi-select{border:none;padding:2px;background:transparent !important;}
     .chips{display:none;}
@@ -164,7 +172,17 @@
       <span class="badge-info" id="classesCountBadge">الفصول: 0</span>
     </div>
     <div class="toolbar-group">
+      <div class="search-wrap">
+        <input type="text" id="globalSearch" placeholder="🔍 بحث شامل عن طالب في كل الفصول..."
+               oninput="onGlobalSearchInput(this)" onfocus="onGlobalSearchInput(this)" autocomplete="off">
+        <div class="search-results" id="globalSearchResults"></div>
+      </div>
+      <div class="search-wrap">
+        <button class="btn btn-outline" onclick="toggleColumnsPanel(this)">👁️ الأعمدة</button>
+        <div class="cols-panel" id="colsPanel"></div>
+      </div>
       <button class="btn btn-primary" onclick="addRow()">➕ إضافة صف</button>
+      <button class="btn btn-danger" onclick="resetAll()">🔄 تصفير الجميع</button>
       <button class="btn btn-outline" onclick="window.print()">🖨️ طباعة</button>
       <button class="btn btn-success" onclick="exportToExcel()">📥 تصدير Excel</button>
     </div>
@@ -204,26 +222,22 @@
 
   <div class="quick-bar no-print">
     <span>💡 طريقة العمل:</span>
-    اكتب <b>أول حرف</b> من اسم الطالب ← تظهر قائمة فورية. اختر <b>الفصل</b> ← تُفلتر الطلاب.
-    اختر <b>ملاحظة اللقاء</b> ← تُقترح التوصيات والإجراءات. يمكنك إضافة <b>ملاحظات إضافية</b> لكل طالب.
+    اختر <b>الفصل</b> أولاً ← تظهر قائمة <b>الطلاب</b> الخاصة به فقط.
+    استخدم <b>Ctrl</b> (أو Cmd) للاختيار المتعدد. اضغط ✎ بجانب رأس أي عمود لتعديل عباراته.
   </div>
-
-  <datalist id="studentsDatalist"></datalist>
 
   <div class="table-wrapper">
     <table>
       <thead>
-        <tr>
-          <th>م</th>
-          <th>الفصل / الشعبة</th>
-          <th>اسم الطالب / الطالبة</th>
-          <th>من حضر اللقاء</th>
-          <th>ملاحظة اللقاء (اختر)</th>
-          <th>ما تم الحديث عنه</th>
-          <th>التوصيات المتفق عليها (اختيار متعدد)</th>
-          <th>هل يلزم متابعة؟</th>
-          <th>الإجراء المتفق عليه</th>
-          <th>ملاحظات إضافية</th>
+        <tr id="tableHeadRow">
+          <th data-col="num">م</th>
+          <th data-col="class">الفصل / الشعبة</th>
+          <th data-col="student">اسم الطالب / الطالبة</th>
+          <th data-col="attendee">من حضر الاجتماع <span class="th-pen" title="تعديل عبارات هذا العمود" onclick="openListEditor('attendee')">✎</span></th>
+          <th data-col="points">أولاً: أبرز النقاط التي تمت مناقشتها <span class="th-pen" title="تعديل العبارات" onclick="openListEditor('points')">✎</span></th>
+          <th data-col="rec">ثانياً: التوصيات المتفق عليها <span class="th-pen" title="تعديل العبارات" onclick="openListEditor('rec')">✎</span></th>
+          <th data-col="follow">ثالثاً: هل تتطلب متابعة؟ <span class="th-pen" title="تعديل العبارات" onclick="openListEditor('follow')">✎</span></th>
+          <th data-col="action">رابعاً: الإجراء المطلوب / الإحالة <span class="th-pen" title="تعديل العبارات" onclick="openListEditor('action')">✎</span></th>
           <th class="col-del no-print">حذف</th>
         </tr>
       </thead>
@@ -232,7 +246,12 @@
   </div>
 
   <div class="sheet-footer">
-    وثيقة عمل تربوية — تُدوّن فيها الملاحظات بصياغة موضوعية بنّاءة، وتُحفظ بسرية بين المدرسة والأسرة.
+    <div style="margin-bottom:6px;">
+      <b>خامساً: ملاحظات المعلم / نتائج المتابعة</b> — تُترك هذه الخانة للكتابة الحرة، لتسجيل الملاحظات الخاصة بالطالب ونتائج تنفيذ التوصيات ومدى التحسن في المهارات المستهدفة.
+    </div>
+    <div>
+      وثيقة عمل تربوية — تُدوّن فيها الملاحظات بصياغة موضوعية بنّاءة، وتُحفظ بسرية بين المدرسة والأسرة.
+    </div>
   </div>
 </div>
 
@@ -294,82 +313,140 @@
   </div>
 </div>
 
+<!-- نافذة تعديل قوائم العبارات -->
+<div class="modal-backdrop" id="listEditorModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span id="listEditorTitle">تعديل العبارات</span>
+      <button onclick="closeListEditor()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">✖</button>
+    </div>
+    <div class="modal-body">
+      <p>عدّل النصوص ثم اضغط «حفظ». سينعكس التعديل على جميع الصفوف والقوائم مع الحفاظ على التحديدات السابقة.</p>
+      <div class="list-editor-list" id="listEditorList"></div>
+      <button class="btn btn-outline btn-sm" onclick="addListEditorRow()">➕ إضافة عبارة</button>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeListEditor()">إلغاء</button>
+      <button class="btn btn-teal" onclick="saveListEditor()">حفظ</button>
+    </div>
+  </div>
+</div>
+
 <script>
   /* =========================================================
-     الحالات التربوية
+     النصوص الرسمية (كما وردت في الملف النصي المرفق)
      ========================================================= */
-  const CASES = [
-    { id:"k1", group:"جوانب إيجابية", label:"مستوى دراسي متميز وانتظام",
-      points:"أُشيد بمستوى الطالب في مهارات القراءة والكتابة، وتفاعله الإيجابي داخل الحصة، وانتظامه في أداء المهام.",
-      recs:["الاستمرار على النهج نفسه","قراءة إثرائية حرة","المشاركة في الأنشطة اللغوية والإذاعة","ترشيحه لبرامج المتفوقين"],
-      follow:"لا", actions:["تكريم الطالب ضمن المتفوقين","إشراكه في الأنشطة الإثرائية","إبلاغ الأسرة بمواطن التميز"] },
-    { id:"k2", group:"جوانب إيجابية", label:"قدرات جيدة تحتاج إلى انتظام",
-      points:"أظهر الطالب قدرات جيدة في بعض المهارات، ويستفيد من تنظيم وقت المذاكرة والمراجعة الدورية.",
-      recs:["جدول مراجعة أسبوعي","تقسيم المهام إلى خطوات قصيرة","تعزيز الجهد لا النتيجة فقط","متابعة أسرية ودّية"],
-      follow:"نعم", actions:["متابعة أسبوعية للأداء","تكليفه بمهام إثرائية مناسبة","تغذية راجعة دورية من المعلم"] },
-    { id:"k3", group:"مهارات القراءة", label:"يستفيد من تدريب القراءة الجهرية",
-      points:"لوحظ أن الطالب يستفيد من التدريب المنتظم على القراءة الجهرية، ويحتاج إلى وقت إضافي في نطق بعض الكلمات.",
-      recs:["قراءة جهرية 15 دقيقة يومياً","القراءة من نصوص قصيرة محببة","تصحيح النطق بهدوء","الاستماع لنماذج قرائية"],
-      follow:"نعم", actions:["تزويد الأسرة بنصوص قرائية مناسبة","تقييم التحسن بعد أسبوعين","جلسة دعم قرائي قصيرة داخل الصف"] },
-    { id:"k4", group:"مهارات الكتابة", label:"يستفيد من تدريب الإملاء",
-      points:"تظهر الحاجة إلى تدريب منتظم على الإملاء، خاصة في مواضع التاء المربوطة والمفتوحة وهمزتي الوصل والقطع.",
-      recs:["تدريب إملائي قصير يومياً","مراجعة الأخطاء فور وقوعها","استخدام كراسة إملاء موحدة","تعزيز التقدم ولو كان بسيطاً"],
-      follow:"نعم", actions:["إرسال قائمة كلمات أسبوعية للأسرة","متابعة دفتر الإملاء أسبوعياً","جلسة تصحيح فردية عند الحاجة"] },
-    { id:"k5", group:"مهارات الكتابة", label:"يستفيد من تدريب التعبير الكتابي",
-      points:"يتحسن الطالب في بناء الفقرة عندما يكتب عن موضوعات مألوفة، ويحتاج إلى تدريب على تنظيم الأفكار.",
-      recs:["كتابة فقرة قصيرة يومياً","قراءة نصوص متنوعة","مخطط بسيط قبل الكتابة","تعزيز المفردات الجديدة"],
-      follow:"نعم", actions:["تكليفه بتدريبات تعبيرية متدرجة","تغذية راجعة مكتوبة من المعلم","متابعة أسرية ودّية"] },
-    { id:"k6", group:"مهارات الكتابة", label:"يستفيد من تدريب الخط وتنظيم الدفتر",
-      points:"يظهر تحسن في الخط عند الكتابة المتأنية، ويحتاج إلى متابعة في ترتيب الدفتر والكتابة على السطر.",
-      recs:["تدريب على كراسة النسخ","الكتابة على السطر ببطء","ترتيب الدفتر أسبوعياً","تعزيز الالتزام"],
-      follow:"لا", actions:["تكليفه بفقرات نسخ قصيرة","تغذية راجعة مستمرة حول الخط","مراجعة الدفتر دورياً"] },
-    { id:"k7", group:"المشاركة الصفية", label:"يحتاج إلى تشجيع على المشاركة",
-      points:"لدى الطالب أفكار جيدة، ويستفيد من التشجيع والتحضير المسبق للدرس ليكون أكثر استعداداً للمشاركة.",
-      recs:["التحضير المسبق للدرس","تشجيع الأسئلة البسيطة","تعزيز المحاولة","العمل التعاوني"],
-      follow:"نعم", actions:["إشراكه تدريجياً في الأنشطة","تعزيز المشاركة داخل الصف","متابعة أسرية ودّية"] },
-    { id:"k8", group:"المشاركة الصفية", label:"يستفيد من تنظيم وقت المذاكرة",
-      points:"يظهر الطالب تركيزاً أفضل عندما تُقسَّم المهام إلى فترات قصيرة، ويحتاج إلى بيئة دراسة منظمة.",
-      recs:["مذاكرة على فترات قصيرة","إبعاد المشتتات أثناء الدراسة","نوم مبكر منتظم","جدول مهام بسيط"],
-      follow:"نعم", actions:["متابعة أسرية لتنظيم الوقت","تقسيم المهام داخل الصف","تنسيق مع المرشد الطلابي عند الحاجة"] },
-    { id:"k9", group:"المشاركة الصفية", label:"يستفيد من قواعد عمل واضحة",
-      points:"يستجيب الطالب بشكل أفضل عندما تكون التوقعات والقواعد واضحة في البيت والصف، مع تعزيز فوري للسلوك المرغوب.",
-      recs:["الاتفاق على قواعد واضحة","تعزيز فوري للسلوك الإيجابي","تذكير هادئ بدل التوبيخ","قدوة من الأسرة"],
-      follow:"نعم", actions:["خطة تعزيز سلوكي مشتركة","متابعة أسبوعية مع الأسرة","إشراك المرشد الطلابي عند الحاجة"] },
-    { id:"k10", group:"المهام المنزلية", label:"يستفيد من تنظيم متابعة المهام",
-      points:"يؤدي الطالب مهامه بشكل أفضل عندما تكون المتابعة الأسرية منتظمة، ويحتاج إلى وقت ثابت للمذاكرة.",
-      recs:["وقت ثابت للمذاكرة يومياً","توقيع ولي الأمر على دفتر المهام","تقسيم المهمة إلى خطوات","تعزيز الالتزام"],
-      follow:"نعم", actions:["متابعة يومية لمدة أسبوعين","إبلاغ الأسرة بالتقدم","تنسيق مع المرشد الطلابي عند الحاجة"] },
-    { id:"k11", group:"الحضور والانتظام", label:"الحضور يثرى التحصيل",
-      points:"الحضور المنتظم يسهم في استفادة الطالب من الدرس، وقد تحدث ظروف تستدعي التنسيق مع المدرسة مسبقاً.",
-      recs:["تنظيم مواعيد النوم","التواصل المبكر مع المدرسة","خطة بديلة للظروف الطارئة","متابعة أسرية ودّية"],
-      follow:"نعم", actions:["توثيق التواصل مع الأسرة","إحالة للمرشد الطلابي عند الحاجة","متابعة الانتظام أسبوعياً"] },
-    { id:"k12", group:"الدعم النفسي والاجتماعي", label:"يستفيد من بيئة داعمة ومطمئنة",
-      points:"يظهر الطالب استجابة إيجابية عندما يجد بيئة مطمئنة، ويستفيد من الاستماع إليه والتعاون بين الأسرة والمدرسة.",
-      recs:["الاستماع للطالب دون مقاطعة","بيئة منزلية مطمئنة","تواصل مستمر مع المدرسة","تعزيز الثقة بالنفس"],
-      follow:"نعم", actions:["إحالة للمرشد الطلابي","متابعة الحالة بالتنسيق مع الأسرة","توفير بيئة صفية داعمة"] }
+  const DEFAULT_LISTS = {
+    points: [
+      "مستوى الطالب الحالي في مهارات القراءة.",
+      "مستوى الطلاقة القرائية وسلامة النطق.",
+      "الحاجة إلى رفع الصوت أثناء القراءة.",
+      "مستوى الطالب في مهارات الكتابة.",
+      "تحسين الخط وتنظيم الكتابة في الدفتر.",
+      "مستوى الطالب في الإملاء وتطبيق القواعد الإملائية.",
+      "تنمية الفهم القرائي واستخراج الأفكار.",
+      "تنمية الثروة اللغوية واكتساب المفردات الجديدة.",
+      "مدى استيعاب المهارات اللغوية المقدمة في الحصة.",
+      "التركيز والانتباه أثناء الشرح.",
+      "المشاركة الصفية والتفاعل مع الأنشطة التعليمية.",
+      "الالتزام بإحضار الكتاب والدفتر والأدوات المدرسية.",
+      "إنجاز الواجبات والمهام التعليمية بانتظام.",
+      "كثرة الحديث الجانبي وتأثيره على التعلم.",
+      "مستوى التحسن العام والحاجة إلى تعزيز المهارات الأساسية."
+    ],
+    rec: [
+      "تخصيص وقت يومي للقراءة الجهرية في المنزل.",
+      "قراءة قصة قصيرة يومياً ومناقشة أحداثها.",
+      "التدريب على القراءة بصوت واضح ومرتفع تدريجياً.",
+      "تخصيص تدريبات يومية لتحسين مهارة الكتابة.",
+      "نسخ فقرة قصيرة مع مراعاة وضوح الخط.",
+      "التدريب على الإملاء المنقول ثم المنظور.",
+      "مراجعة الكلمات الإملائية التي يخطئ فيها الطالب.",
+      "قراءة النصوص المقررة أكثر من مرة.",
+      "مناقشة المقروء وطرح أسئلة حول مضمونه.",
+      "متابعة حل الواجبات والتأكد من إنجازها.",
+      "الالتزام بإحضار الكتاب والدفتر يومياً.",
+      "تعزيز التركيز والإنصات أثناء الشرح.",
+      "تشجيع الطالب على المشاركة والإجابة داخل الفصل.",
+      "تعزيز السلوك الإيجابي والالتزام بالتعليمات الصفية.",
+      "متابعة المهارات التي تحتاج إلى تحسين بالتعاون مع المعلم."
+    ],
+    follow: [
+      "نعم – متابعة أسبوعية.",
+      "نعم – متابعة بعد أسبوعين.",
+      "نعم – متابعة شهرية.",
+      "نعم – متابعة مستوى القراءة.",
+      "نعم – متابعة مستوى الكتابة.",
+      "نعم – متابعة المستوى الإملائي.",
+      "نعم – متابعة السلوك والانضباط.",
+      "نعم – متابعة الانتظام في الدعم الصباحي.",
+      "نعم – متابعة تنفيذ التوصيات المنزلية.",
+      "لا – لا تتطلب متابعة حالياً.",
+      "لا – المستوى مستقر حالياً.",
+      "حسب الحاجة – عند ظهور مستجدات."
+    ],
+    action: [
+      "إدراج الطالب ضمن برنامج الدعم الصباحي.",
+      "تكثيف التدريبات الفردية على القراءة.",
+      "تكثيف التدريبات الفردية على الكتابة.",
+      "إدراج الطالب ضمن تدريبات تحسين الإملاء.",
+      "تزويد الطالب بنصوص وقصص قصيرة للتدريب.",
+      "تقديم أنشطة علاجية للمهارات غير المتقنة.",
+      "تقديم أنشطة إثرائية لتنمية مهارات الطالب.",
+      "متابعة أداء الطالب داخل الحصة.",
+      "متابعة الواجبات والمهام التعليمية.",
+      "قياس مستوى التحسن باختبار قصير.",
+      "إعادة تقييم المهارة بعد فترة محددة.",
+      "التنسيق مع معلم الصف لمتابعة الطالب.",
+      "إحالة الطالب إلى المرشد الطلابي عند الحاجة.",
+      "التواصل مع ولي الأمر لمتابعة تنفيذ التوصيات.",
+      "استمرار المتابعة الصفية دون الحاجة إلى إحالة."
+    ],
+    attendee: [
+      "ولي الأمر (الأب)",
+      "والدة الطالب",
+      "الأب والأم معاً",
+      "أخ / قريب",
+      "ولي أمر آخر"
+    ]
+  };
+
+  let LISTS = {};
+
+  const CUSTOM = {
+    points:   { id: "__custom_point__",   label: "نقطة مخصصة" },
+    rec:      { id: "__custom_rec__",     label: "توصية مخصصة" },
+    follow:   { id: "__custom_follow__",  label: "متابعة مخصصة" },
+    action:   { id: "__custom_action__",  label: "إجراء مخصص" },
+    attendee: { id: "__custom_attendee__",label: "أخرى (مخصص)" }
+  };
+
+  const STORAGE_KEY = 'meeting_record_v8';
+
+  const COLUMNS = [
+    { key:'num',      label:'م',                 always:true },
+    { key:'class',    label:'الفصل / الشعبة' },
+    { key:'student',  label:'اسم الطالب' },
+    { key:'attendee', label:'من حضر الاجتماع' },
+    { key:'points',   label:'أبرز النقاط' },
+    { key:'rec',      label:'التوصيات' },
+    { key:'follow',   label:'هل تتطلب متابعة؟' },
+    { key:'action',   label:'الإجراء المطلوب' }
   ];
 
-  const ATTENDEE_OPTIONS = ["ولي الأمر (الأب)","والدة الطالب","الأب والأم معاً","أخ / قريب","ولي أمر آخر"];
-  const FOLLOW_OPTIONS = [
-    { v:"لا", label:"لا" },
-    { v:"نعم", label:"نعم" },
-    { v:"قيد المتابعة", label:"قيد المتابعة" }
-  ];
-  const CUSTOM_REC_ID = "__custom__";
-  const CUSTOM_ACTION_ID = "__custom_action__";
-  const STORAGE_KEY = 'meeting_record_v4';
-
-  let classesDB = [];      // [{id, name}]
-  let studentsDB = [];     // [{name, classId, grade}]
+  let classesDB = [];
+  let studentsDB = [];
   let editingClassId = null;
   let importingClassId = null;
+  let listEditorKey = null;
+  let columnVisibility = {};
 
-  function uid() { return 'c_' + Math.random().toString(36).slice(2,9); }
-  function clean(v) { return String(v||'').replace(/[\u200e\u200f]/g,'').replace(/\u00A0/g,' ').replace(/\s+/g,' ').trim(); }
-  function escapeHtmlLocal(s) { return String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+  function uid(){ return 'c_' + Math.random().toString(36).slice(2,9); }
+  function listId(prefix){ return prefix + '_' + Math.random().toString(36).slice(2,8); }
+  function clean(v){ return String(v||'').replace(/[\u200e\u200f]/g,'').replace(/\u00A0/g,' ').replace(/\s+/g,' ').trim(); }
+  function escapeHtmlLocal(s){ return String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
 
-  /* تطبيع العربية: إزالة التشكيل وتوحيد الهمزات والتاء المربوطة */
-  function normalizeArabic(str) {
+  function normalizeArabic(str){
     return String(str||'')
       .replace(/[\u064B-\u0652\u0670]/g,'')
       .replace(/[إأآٱا]/g,'ا')
@@ -383,35 +460,29 @@
       .toLowerCase();
   }
 
-  /* هل النص يحتوي حروفاً عربية كافية ليكون اسماً؟ */
-  function looksLikeArabicName(val) {
+  function looksLikeArabicName(val){
     const v = clean(val);
     if (!v) return false;
     const arabicChars = (v.match(/[\u0600-\u06FF]/g) || []).length;
     if (arabicChars < 3) return false;
-    // تجاهل الرؤوس الشائعة
     const headerWords = ['اسم','الاسم','الطالب','طالب','طالبه','صف','شعبه','فصل','رقم','تسلسل','م','الرقم','ولي','الحاله','ملاحظه','الماده','المدرسه','التاريخ','الوقت','الغياب','الحضور','التقدير','الدرجه','النتيجه','الهويه','السجل','المدني'];
     const norm = normalizeArabic(v);
     if (headerWords.some(w => normalizeArabic(w) === norm)) return false;
-    // تجاهل الأرقام فقط
     if (/^[\d\s\-\.,]+$/.test(v)) return false;
-    // تجاهل النصوص القصيرة جداً
     if (norm.length < 3) return false;
     return true;
   }
 
-  /* استخراج الأسماء من ورقة Excel (كل الخلايا) */
-  function extractNamesFromSheet(sheet) {
+  function extractNamesFromSheet(sheet){
     const names = new Set();
     if (!sheet['!ref']) return [];
     const range = XLSX.utils.decode_range(sheet['!ref']);
-    for (let r = range.s.r; r <= range.e.r; r++) {
-      for (let c = range.s.c; c <= range.e.c; c++) {
+    for (let r = range.s.r; r <= range.e.r; r++){
+      for (let c = range.s.c; c <= range.e.c; c++){
         const cell = sheet[XLSX.utils.encode_cell({ r, c })];
         if (!cell || cell.v == null) continue;
         let val = clean(cell.v);
         if (!val) continue;
-        // إزالة الترقيم في البداية
         val = val.replace(/^\s*\d+\s*[-.)\-]?\s*/, '').trim();
         if (!looksLikeArabicName(val)) continue;
         names.add(val);
@@ -420,34 +491,44 @@
     return Array.from(names);
   }
 
-  /* مطابقة نص مع اسم فصل (مع تطبيع) */
-  function matchClassByText(text) {
+  function matchClassByText(text){
     const norm = normalizeArabic(text);
     if (!norm) return null;
-    // مطابقة مباشرة أولاً
-    for (const c of classesDB) {
-      if (normalizeArabic(c.name) === norm) return c;
-    }
-    // مطابقة جزئية
-    for (const c of classesDB) {
+    for (const c of classesDB) if (normalizeArabic(c.name) === norm) return c;
+    for (const c of classesDB){
       const cn = normalizeArabic(c.name);
       if (norm.includes(cn) || cn.includes(norm)) return c;
     }
     return null;
   }
 
+  function buildDefaultLists(){
+    LISTS = {};
+    Object.keys(DEFAULT_LISTS).forEach(key => {
+      LISTS[key] = DEFAULT_LISTS[key].map(t => ({ id: listId(key), text: t }));
+    });
+  }
+  function listsToExport(){
+    const out = {};
+    Object.keys(LISTS).forEach(k => out[k] = LISTS[k].map(o => ({ id:o.id, text:o.text })));
+    return out;
+  }
+
   window.addEventListener('DOMContentLoaded', () => {
+    buildDefaultLists();
     loadFromStorage();
-    if (!classesDB.length) {
+    if (!classesDB.length){
       ['رابع أ','رابع ب','رابع ج','رابع د','خامس أ','خامس ب','خامس ج','سادس أ','سادس ب','سادس ج']
         .forEach(name => classesDB.push({ id: uid(), name }));
     }
+    if (!Object.keys(columnVisibility).length){
+      COLUMNS.forEach(c => columnVisibility[c.key] = true);
+    }
     if (!document.querySelector('#tableBody tr')) for (let i=0;i<10;i++) addRow();
-    renderClassesBar(); updateStudentsDatalist(); updateBadges(); bindPersistence();
+    renderClassesBar(); updateBadges(); buildColsPanel(); applyColumnVisibility(); bindPersistence();
   });
 
-  /* ============ الفصول ============ */
-  function renderClassesBar() {
+  function renderClassesBar(){
     const box = document.getElementById('classesList'); box.innerHTML = '';
     classesDB.forEach(c => {
       const count = studentsDB.filter(s => s.classId === c.id).length;
@@ -466,14 +547,14 @@
     });
   }
 
-  function openAddClassModal() {
+  function openAddClassModal(){
     editingClassId = null;
     document.getElementById('classModalTitle').textContent = 'إضافة فصل';
     document.getElementById('classInput').value = '';
     document.getElementById('classModal').style.display = 'flex';
     setTimeout(()=>document.getElementById('classInput').focus(), 50);
   }
-  function editClass(id) {
+  function editClass(id){
     const c = classesDB.find(x => x.id === id); if (!c) return;
     editingClassId = id;
     document.getElementById('classModalTitle').textContent = 'تعديل اسم الفصل';
@@ -481,15 +562,15 @@
     document.getElementById('classModal').style.display = 'flex';
     setTimeout(()=>document.getElementById('classInput').focus(), 50);
   }
-  function closeClassModal() { document.getElementById('classModal').style.display = 'none'; }
-  function saveClass() {
+  function closeClassModal(){ document.getElementById('classModal').style.display = 'none'; }
+  function saveClass(){
     const raw = clean(document.getElementById('classInput').value); if (!raw) return;
-    if (editingClassId) {
+    if (editingClassId){
       const c = classesDB.find(x => x.id === editingClassId);
       if (c) c.name = raw;
     } else {
       raw.split(/[,،]/).map(s=>clean(s)).filter(Boolean).forEach(n => {
-        if (!classesDB.some(c => normalizeArabic(c.name) === normalizeArabic(n))) {
+        if (!classesDB.some(c => normalizeArabic(c.name) === normalizeArabic(n))){
           classesDB.push({ id: uid(), name: n });
         }
       });
@@ -497,44 +578,30 @@
     renderClassesBar(); updateClassSelectsInTable(); updateBadges();
     saveToStorage(); closeClassModal();
   }
-  function deleteClass(id) {
+  function deleteClass(id){
     const c = classesDB.find(x => x.id === id); if (!c) return;
     if (!confirm(`حذف الفصل «${c.name}» مع طلابه؟`)) return;
     classesDB = classesDB.filter(x => x.id !== id);
     studentsDB = studentsDB.filter(s => s.classId !== id);
-    updateClassSelectsInTable(); refreshAllStudentSelects();
-    renderClassesBar(); updateBadges(); updateStudentsDatalist(); saveToStorage();
+    updateClassSelectsInTable();
+    renderClassesBar(); updateBadges(); saveToStorage();
   }
 
-  /* ============ الطلاب ============ */
-  function updateStudentsDatalist() {
-    const dl = document.getElementById('studentsDatalist');
-    dl.innerHTML = '';
-    studentsDB.forEach(st => {
-      const opt = document.createElement('option');
-      opt.value = st.name;
-      const cls = classesDB.find(c => c.id === st.classId);
-      if (cls) opt.label = cls.name;
-      dl.appendChild(opt);
-    });
-  }
-
-  function updateBadges() {
+  function updateBadges(){
     document.getElementById('studentCountBadge').textContent = `الطلاب: ${studentsDB.length}`;
     document.getElementById('classesCountBadge').textContent = `الفصول: ${classesDB.length}`;
   }
 
-  /* ============ استيراد طلاب فصل واحد ============ */
-  function openImportModal(classId) {
+  function openImportModal(classId){
     importingClassId = classId;
     const c = classesDB.find(x => x.id === classId);
     document.getElementById('importTitle').textContent = `استيراد طلاب: ${c ? c.name : ''}`;
     document.getElementById('importTextarea').value = '';
     document.getElementById('importModal').style.display = 'flex';
   }
-  function closeImportModal() { document.getElementById('importModal').style.display = 'none'; }
+  function closeImportModal(){ document.getElementById('importModal').style.display = 'none'; }
 
-  function importExcelForClass(event) {
+  function importExcelForClass(event){
     const file = event.target.files[0];
     if (!file || !importingClassId) return;
     const reader = new FileReader();
@@ -543,10 +610,7 @@
         const data = new Uint8Array(e.target.result);
         const wb = XLSX.read(data, { type: 'array' });
         let allNames = [];
-        wb.SheetNames.forEach(sn => {
-          allNames.push(...extractNamesFromSheet(wb.Sheets[sn]));
-        });
-        // إزالة التكرار
+        wb.SheetNames.forEach(sn => { allNames.push(...extractNamesFromSheet(wb.Sheets[sn])); });
         allNames = Array.from(new Set(allNames));
         document.getElementById('importTextarea').value = allNames.join('\n');
         if (!allNames.length) alert('لم يتم العثور على أسماء عربية في الملف. يمكنك كتابتها يدوياً.');
@@ -558,7 +622,7 @@
     event.target.value = '';
   }
 
-  function saveImportedStudents() {
+  function saveImportedStudents(){
     const txt = document.getElementById('importTextarea').value.trim();
     if (!txt || !importingClassId) return;
     let added = 0;
@@ -567,19 +631,18 @@
       if (!name) return;
       name = name.replace(/^\s*\d+\s*[-.)\-]?\s*/, '').trim();
       if (!looksLikeArabicName(name)) return;
-      if (!studentsDB.some(s => s.classId === importingClassId && normalizeArabic(s.name) === normalizeArabic(name))) {
+      if (!studentsDB.some(s => s.classId === importingClassId && normalizeArabic(s.name) === normalizeArabic(name))){
         const cls = classesDB.find(c => c.id === importingClassId);
         studentsDB.push({ name, classId: importingClassId, grade: cls ? cls.name : '' });
         added++;
       }
     });
-    renderClassesBar(); updateBadges(); updateStudentsDatalist();
-    refreshAllStudentSelects(); saveToStorage(); closeImportModal();
+    renderClassesBar(); updateBadges();
+    refreshStudentDropdownsInTable(); saveToStorage(); closeImportModal();
     alert(`تمت إضافة ${added} طالب.`);
   }
 
-  /* ============ استيراد موزّع حسب الفصل ============ */
-  function importStudentsFromExcel(event) {
+  function importStudentsFromExcel(event){
     const file = event.target.files[0]; if (!file) return;
     const reader = new FileReader();
     reader.onload = e => {
@@ -587,8 +650,8 @@
         const data = new Uint8Array(e.target.result);
         const wb = XLSX.read(data, { type: 'array' });
         const report = distributeImport(wb);
-        renderClassesBar(); updateBadges(); updateStudentsDatalist();
-        refreshAllStudentSelects(); saveToStorage();
+        renderClassesBar(); updateBadges();
+        refreshStudentDropdownsInTable(); saveToStorage();
         alert(report);
       } catch (err) {
         alert('تعذر قراءة الملف: ' + err.message);
@@ -598,61 +661,53 @@
     event.target.value = '';
   }
 
-  function distributeImport(wb) {
+  function distributeImport(wb){
     let added = 0, unmatched = [], sheetReport = [];
     wb.SheetNames.forEach(sn => {
       const sheet = wb.Sheets[sn];
       if (!sheet['!ref']) return;
       const range = XLSX.utils.decode_range(sheet['!ref']);
       let sheetAdded = 0;
-
-      // محاولة قراءة الصف كاملاً لتحديد الفصل ثم الأسماء
-      for (let r = range.s.r; r <= range.e.r; r++) {
+      for (let r = range.s.r; r <= range.e.r; r++){
         let rowClass = null;
         const rowCells = [];
-        for (let c = range.s.c; c <= range.e.c; c++) {
+        for (let c = range.s.c; c <= range.e.c; c++){
           const cell = sheet[XLSX.utils.encode_cell({ r, c })];
-          if (!cell || cell.v == null) { rowCells.push(''); continue; }
+          if (!cell || cell.v == null){ rowCells.push(''); continue; }
           const val = clean(cell.v);
           rowCells.push(val);
-          if (!rowClass && val) {
+          if (!rowClass && val){
             const m = matchClassByText(val);
             if (m) rowClass = m;
           }
         }
-        // الآن مرّر الخلايا الأخرى كأسماء
         rowCells.forEach(val => {
           if (!val) return;
-          // إذا كانت الخلية نفسها اسم فصل، تجاهلها كاسم طالب
           if (matchClassByText(val)) return;
           let name = val.replace(/^\s*\d+\s*[-.)\-]?\s*/, '').trim();
           if (!looksLikeArabicName(name)) return;
           const targetClass = rowClass;
-          if (targetClass) {
-            if (!studentsDB.some(s => s.classId === targetClass.id && normalizeArabic(s.name) === normalizeArabic(name))) {
+          if (targetClass){
+            if (!studentsDB.some(s => s.classId === targetClass.id && normalizeArabic(s.name) === normalizeArabic(name))){
               studentsDB.push({ name, classId: targetClass.id, grade: targetClass.name });
               added++; sheetAdded++;
             }
           } else {
-            // حاول مطابقة اسم الفصل من داخل النص نفسه
             const m = matchClassByText(name);
-            if (m) {
-              if (!studentsDB.some(s => s.classId === m.id && normalizeArabic(s.name) === normalizeArabic(name))) {
+            if (m){
+              if (!studentsDB.some(s => s.classId === m.id && normalizeArabic(s.name) === normalizeArabic(name))){
                 studentsDB.push({ name, classId: m.id, grade: m.name });
                 added++; sheetAdded++;
               }
-            } else if (!unmatched.includes(name)) {
-              unmatched.push(name);
-            }
+            } else if (!unmatched.includes(name)) unmatched.push(name);
           }
         });
       }
       if (sheetAdded) sheetReport.push(`ورقة «${sn}»: ${sheetAdded} طالب`);
     });
-
     let msg = `✅ تمت إضافة ${added} طالب.\n`;
     if (sheetReport.length) msg += sheetReport.join('\n') + '\n';
-    if (unmatched.length) {
+    if (unmatched.length){
       msg += `\n⚠️ ${unmatched.length} اسم لم يُربط بفصل:\n`;
       msg += unmatched.slice(0, 20).join(' • ');
       if (unmatched.length > 20) msg += ' ...';
@@ -661,10 +716,9 @@
     return msg;
   }
 
-  /* ============ اللصق السريع ============ */
-  function openPasteModal() { document.getElementById('pasteModal').style.display = 'flex'; }
-  function closePasteModal() { document.getElementById('pasteModal').style.display = 'none'; }
-  function processPastedStudents() {
+  function openPasteModal(){ document.getElementById('pasteModal').style.display = 'flex'; }
+  function closePasteModal(){ document.getElementById('pasteModal').style.display = 'none'; }
+  function processPastedStudents(){
     const txt = document.getElementById('pasteTextarea').value.trim(); if (!txt) return;
     let added = 0, noClass = 0;
     txt.split(/\r?\n/).forEach(line => {
@@ -676,25 +730,30 @@
       const clsText = clean(parts[1] || '');
       let cls = clsText ? matchClassByText(clsText) : null;
       if (!cls && classesDB.length) cls = classesDB[0];
-      if (!cls) { noClass++; return; }
-      if (!studentsDB.some(s => s.classId === cls.id && normalizeArabic(s.name) === normalizeArabic(name))) {
+      if (!cls){ noClass++; return; }
+      if (!studentsDB.some(s => s.classId === cls.id && normalizeArabic(s.name) === normalizeArabic(name))){
         studentsDB.push({ name, classId: cls.id, grade: cls.name });
         added++;
       }
     });
-    renderClassesBar(); updateBadges(); updateStudentsDatalist();
-    refreshAllStudentSelects(); saveToStorage();
+    renderClassesBar(); updateBadges();
+    refreshStudentDropdownsInTable(); saveToStorage();
     document.getElementById('pasteTextarea').value = '';
     closePasteModal();
     alert(`تمت إضافة ${added} طالب.${noClass ? ` (${noClass} بدون فصل)` : ''}`);
   }
 
-  /* ============ الجدول ============ */
-  function addRow(prefill = {}) {
+  function buildMultiOptions(key){
+    const list = LISTS[key] || [];
+    let html = list.map(o => `<option value="${o.id}">${escapeHtmlLocal(o.text)}</option>`).join('');
+    const c = CUSTOM[key];
+    if (c) html += `<option value="${c.id}">✎ ${c.label}...</option>`;
+    return html;
+  }
+
+  function addRow(prefill = {}){
     const tbody = document.getElementById('tableBody');
     const tr = document.createElement('tr');
-    const attendeeHtml = ATTENDEE_OPTIONS.map(o => `<option value="${o}">${o}</option>`).join('');
-
     tr.innerHTML = `
       <td class="col-num"></td>
       <td class="col-class">
@@ -704,299 +763,393 @@
         </select>
       </td>
       <td class="col-student">
-        <div class="student-search-wrap">
-          <input type="text" class="cell-input student-name" list="studentsDatalist"
-            placeholder="اكتب حرفاً للبحث..." value="${escapeHtmlLocal(prefill.name||'')}"
-            oninput="onStudentSearch(this)" onkeydown="onStudentKey(event,this)"
-            onblur="setTimeout(()=>hideSearchResults(this),180)">
-          <div class="search-results"></div>
-        </div>
+        <input type="text" class="student-search" placeholder="🔍 ابحث عن طالب..." oninput="onRowStudentSearch(this)">
+        <select class="cell-select student-select" ${prefill.classId?'':'disabled'}>
+          <option value="">— اختر الطالب —</option>
+        </select>
       </td>
-      <td class="col-attendee"><select class="cell-select attendee-select">
-        <option value="">— اختر —</option>${attendeeHtml}
-      </select></td>
-      <td class="col-case"><select class="cell-select case-select" onchange="onCaseChange(this)">
-        ${buildCaseOptions()}
-      </select></td>
-      <td class="col-points"><textarea class="cell-textarea points-text" placeholder="ما تم الحديث عنه...">${escapeHtmlLocal(prefill.points||'')}</textarea></td>
+      <td class="col-attendee">
+        <select class="cell-select attendee-select" onchange="onAttendeeChange(this)">
+          <option value="">— اختر —</option>
+          ${buildMultiOptions('attendee')}
+        </select>
+        <input type="text" class="custom-input attendee-custom" placeholder="اكتب الجهة...">
+      </td>
+      <td class="col-points">
+        <select class="multi-select points-select" multiple size="5" onchange="onMultiChange(this,'points')">
+          ${buildMultiOptions('points')}
+        </select>
+        <div class="chips points-chips"></div>
+        <input type="text" class="custom-input points-custom" placeholder="اكتب النقطة...">
+      </td>
       <td class="col-rec">
-        <select class="multi-select rec-select" multiple size="4" onchange="onRecChange(this)">
-          ${buildRecOptions(prefill.caseId)}
+        <select class="multi-select rec-select" multiple size="5" onchange="onMultiChange(this,'rec')">
+          ${buildMultiOptions('rec')}
         </select>
         <div class="chips rec-chips"></div>
         <input type="text" class="custom-input rec-custom" placeholder="اكتب التوصية...">
       </td>
-      <td class="col-follow"><select class="cell-select follow-select" onchange="styleFollowSelect(this)">
-        ${buildFollowOptions()}
-      </select></td>
+      <td class="col-follow">
+        <select class="multi-select follow-select" multiple size="5" onchange="onMultiChange(this,'follow')">
+          ${buildMultiOptions('follow')}
+        </select>
+        <div class="chips follow-chips"></div>
+        <input type="text" class="custom-input follow-custom" placeholder="اكتب المتابعة...">
+      </td>
       <td class="col-action">
-        <select class="multi-select action-select" multiple size="4" onchange="onActionChange(this)">
-          ${buildActionOptions(prefill.caseId)}
+        <select class="multi-select action-select" multiple size="5" onchange="onMultiChange(this,'action')">
+          ${buildMultiOptions('action')}
         </select>
         <div class="chips action-chips"></div>
         <input type="text" class="custom-input action-custom" placeholder="اكتب الإجراء...">
-      </td>
-      <td class="col-notes">
-        <textarea class="cell-textarea notes-text" placeholder="ملاحظات إضافية...">${escapeHtmlLocal(prefill.notes||'')}</textarea>
-        <div class="notes-badge" style="display:none;">📝 ملاحظة</div>
       </td>
       <td class="col-del no-print"><button class="btn btn-danger-outline" onclick="deleteRow(this)">✖</button></td>
     `;
     tbody.appendChild(tr);
 
+    const classSel = tr.querySelector('.class-select');
+    const studentSel = tr.querySelector('.student-select');
+    if (prefill.classId){
+      fillStudentDropdown(studentSel, prefill.classId);
+      if (prefill.name) studentSel.value = prefill.name;
+    }
     if (prefill.attendee) tr.querySelector('.attendee-select').value = prefill.attendee;
-    if (prefill.caseId) tr.querySelector('.case-select').value = prefill.caseId;
-    const fs = tr.querySelector('.follow-select');
-    if (prefill.follow) fs.value = prefill.follow;
-    styleFollowSelect(fs);
+    if (prefill.attendeeCustom){ const c = tr.querySelector('.attendee-custom'); c.value = prefill.attendeeCustom; c.classList.add('show'); }
 
-    const notesTa = tr.querySelector('.notes-text');
-    const notesBadge = tr.querySelector('.notes-badge');
-    const syncNotesBadge = () => { notesBadge.style.display = notesTa.value.trim() ? 'inline-block' : 'none'; };
-    notesTa.addEventListener('input', syncNotesBadge);
-    syncNotesBadge();
+    ['points','rec','follow','action'].forEach(key => {
+      const sel = tr.querySelector('.' + key + '-select');
+      const ids = prefill[key] || [];
+      Array.from(sel.options).forEach(o => { if (ids.includes(o.value)) o.selected = true; });
+      const customVal = prefill[key + 'Custom'];
+      if (customVal){ const c = tr.querySelector('.' + key + '-custom'); c.value = customVal; c.classList.add('show'); }
+      renderChips(sel.closest('td'));
+      if (key === 'follow') styleFollowMulti(sel);
+    });
 
-    if (Array.isArray(prefill.recs)) {
-      const sel = tr.querySelector('.rec-select');
-      Array.from(sel.options).forEach(o => { if (prefill.recs.includes(o.value)) o.selected = true; });
-      if (prefill.recCustom) { const c = tr.querySelector('.rec-custom'); c.value = prefill.recCustom; c.classList.add('show'); }
-      renderChips(sel.closest('td'));
-    }
-    if (Array.isArray(prefill.actions)) {
-      const sel = tr.querySelector('.action-select');
-      Array.from(sel.options).forEach(o => { if (prefill.actions.includes(o.value)) o.selected = true; });
-      if (prefill.actionCustom) { const c = tr.querySelector('.action-custom'); c.value = prefill.actionCustom; c.classList.add('show'); }
-      renderChips(sel.closest('td'));
-    }
+    applyColumnVisibilityToRow(tr);
     renumberRows();
   }
 
-  function onRowClassChange(sel) {
+  function fillStudentDropdown(selectEl, classId){
+    const list = studentsDB.filter(s => s.classId === classId);
+    selectEl.innerHTML = `<option value="">— اختر الطالب —</option>` +
+      list.map(s => `<option value="${escapeHtmlLocal(s.name)}">${escapeHtmlLocal(s.name)}</option>`).join('');
+    selectEl.disabled = list.length === 0;
+  }
+
+  function onRowClassChange(sel){
     const tr = sel.closest('tr');
-    const input = tr.querySelector('.student-name');
-    input.value = '';
-    refreshStudentSuggestions(tr);
+    const studentSel = tr.querySelector('.student-select');
+    studentSel.value = '';
+    if (sel.value) fillStudentDropdown(studentSel, sel.value);
+    else { studentSel.innerHTML = `<option value="">— اختر الطالب —</option>`; studentSel.disabled = true; }
     saveToStorage();
   }
 
-  /* ============ البحث الذكي ============ */
-  function onStudentSearch(input) {
-    const q = input.value.trim();
-    input.classList.toggle('searching', q.length > 0);
-    const box = input.parentElement.querySelector('.search-results');
+  function onRowStudentSearch(input){
     const tr = input.closest('tr');
+    const sel = tr.querySelector('.student-select');
     const classId = tr.querySelector('.class-select').value;
-
-    if (!q) { box.classList.remove('show'); box.innerHTML = ''; renumberRows(); return; }
-
-    const normQ = normalizeArabic(q);
-    let pool = studentsDB;
-    if (classId) pool = pool.filter(s => s.classId === classId);
-    const matches = pool.filter(s => normalizeArabic(s.name).includes(normQ)).slice(0, 12);
-
-    if (!matches.length) {
-      box.innerHTML = `<div class="sr-empty">لا توجد نتائج لـ «${escapeHtmlLocal(q)}»</div>`;
-      box.classList.add('show');
-      return;
-    }
-    box.innerHTML = matches.map((s, i) => {
-      const cls = classesDB.find(c => c.id === s.classId);
-      return `
-      <div class="sr-item ${i===0?'active':''}" data-name="${escapeHtmlLocal(s.name)}" data-class-id="${s.classId}"
-           onmousedown="pickStudent(event,this)">
-        <span>${highlightMatch(s.name, q)}</span>
-        <span class="sr-grade">${cls ? escapeHtmlLocal(cls.name) : ''}</span>
-      </div>`;
-    }).join('');
-    box.classList.add('show');
-    renumberRows();
+    if (!classId) return;
+    const q = normalizeArabic(input.value);
+    const list = studentsDB.filter(s => s.classId === classId &&
+      (!q || normalizeArabic(s.name).includes(q)));
+    const cur = sel.value;
+    sel.innerHTML = `<option value="">— اختر الطالب —</option>` +
+      list.map(s => `<option value="${escapeHtmlLocal(s.name)}">${escapeHtmlLocal(s.name)}</option>`).join('');
+    sel.disabled = list.length === 0;
+    if (cur && list.some(s => s.name === cur)) sel.value = cur;
   }
 
-  function onStudentKey(e, input) {
-    const box = input.parentElement.querySelector('.search-results');
-    if (!box.classList.contains('show')) return;
-    const items = Array.from(box.querySelectorAll('.sr-item'));
-    if (!items.length) return;
-    let idx = items.findIndex(it => it.classList.contains('active'));
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      if (idx < items.length - 1) { items[idx]?.classList.remove('active'); items[idx+1].classList.add('active'); items[idx+1].scrollIntoView({block:'nearest'}); }
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      if (idx > 0) { items[idx]?.classList.remove('active'); items[idx-1].classList.add('active'); items[idx-1].scrollIntoView({block:'nearest'}); }
-    } else if (e.key === 'Enter') {
-      e.preventDefault();
-      if (idx >= 0) pickStudentFromItem(items[idx], input);
-    } else if (e.key === 'Escape') {
-      hideSearchResults(input);
-    }
+  function refreshStudentDropdownsInTable(){
+    document.querySelectorAll('#tableBody tr').forEach(tr => {
+      const classSel = tr.querySelector('.class-select');
+      const studentSel = tr.querySelector('.student-select');
+      if (!classSel || !studentSel) return;
+      const curVal = studentSel.value;
+      if (classSel.value){
+        fillStudentDropdown(studentSel, classSel.value);
+        if (curVal) studentSel.value = curVal;
+      } else {
+        studentSel.innerHTML = `<option value="">— اختر الطالب —</option>`;
+        studentSel.disabled = true;
+      }
+    });
   }
 
-  function pickStudent(event, item) {
-    event.preventDefault();
-    const input = item.closest('.student-search-wrap').querySelector('.student-name');
-    pickStudentFromItem(item, input);
-  }
-  function pickStudentFromItem(item, input) {
-    input.value = item.dataset.name;
-    input.classList.remove('searching');
-    const tr = input.closest('tr');
-    if (item.dataset.classId) tr.querySelector('.class-select').value = item.dataset.classId;
-    hideSearchResults(input);
-    renumberRows(); saveToStorage();
-  }
-  function hideSearchResults(input) {
-    const box = input.parentElement.querySelector('.search-results');
-    if (box) { box.classList.remove('show'); box.innerHTML = ''; }
-  }
-  function highlightMatch(text, q) {
-    const safe = escapeHtmlLocal(text);
-    if (!q) return safe;
-    const idx = normalizeArabic(text).indexOf(normalizeArabic(q));
-    if (idx < 0) return safe;
-    const before = text.slice(0, idx);
-    const match = text.slice(idx, idx + q.length);
-    const after = text.slice(idx + q.length);
-    return escapeHtmlLocal(before) + '<b style="color:#167AA4;">' + escapeHtmlLocal(match) + '</b>' + escapeHtmlLocal(after);
+  function updateClassSelectsInTable(){
+    document.querySelectorAll('#tableBody tr').forEach(tr => {
+      const cs = tr.querySelector('.class-select');
+      if (!cs) return;
+      const cur = cs.value;
+      cs.innerHTML = `<option value="">— اختر الفصل —</option>` +
+        classesDB.map(c => `<option value="${c.id}" ${c.id===cur?'selected':''}>${escapeHtmlLocal(c.name)}</option>`).join('');
+      if (!classesDB.some(c => c.id === cur)){
+        const ss = tr.querySelector('.student-select');
+        if (ss){ ss.innerHTML = `<option value="">— اختر الطالب —</option>`; ss.disabled = true; }
+      }
+    });
   }
 
-  function deleteRow(btn) {
+  function deleteRow(btn){
     const tb = document.getElementById('tableBody');
     if (tb.rows.length <= 1) return;
     btn.closest('tr').remove();
     renumberRows(); saveToStorage();
   }
-  function renumberRows() {
+  function renumberRows(){
     document.querySelectorAll('#tableBody tr').forEach((tr, i) => {
-      const n = tr.querySelector('.student-name').value.trim();
+      const n = tr.querySelector('.student-select').value.trim();
       tr.querySelector('.col-num').textContent = n ? (i+1) : '';
     });
   }
-  function onStudentSelect(input) {
-    renumberRows();
-    const found = studentsDB.find(s => s.name === input.value.trim());
-    if (found && found.classId) input.closest('tr').querySelector('.class-select').value = found.classId;
-  }
 
-  /* ============ الحالة والتوصيات ============ */
-  function buildCaseOptions() {
-    const groups = {};
-    CASES.forEach(c => (groups[c.group] ||= []).push(c));
-    let html = '<option value="">— اختر ملاحظة اللقاء —</option>';
-    for (const g in groups) {
-      html += `<optgroup label="${g}">`;
-      groups[g].forEach(c => html += `<option value="${c.id}">${c.label}</option>`);
-      html += '</optgroup>';
-    }
-    return html;
-  }
-  function buildRecOptions(caseId) {
-    const c = CASES.find(x => x.id === caseId);
-    const list = c ? c.recs : [];
-    let html = list.map(r => `<option value="${escapeHtmlLocal(r)}">${escapeHtmlLocal(r)}</option>`).join('');
-    html += `<option value="${CUSTOM_REC_ID}">✎ توصية مخصصة...</option>`;
-    return html;
-  }
-  function buildActionOptions(caseId) {
-    const c = CASES.find(x => x.id === caseId);
-    const list = c ? c.actions : [];
-    let html = list.map(a => `<option value="${escapeHtmlLocal(a)}">${escapeHtmlLocal(a)}</option>`).join('');
-    html += `<option value="${CUSTOM_ACTION_ID}">✎ إجراء مخصص...</option>`;
-    return html;
-  }
-  function buildFollowOptions() {
-    return FOLLOW_OPTIONS.map(o => `<option value="${o.v}">${o.label}</option>`).join('');
-  }
-
-  function onCaseChange(sel) {
-    const c = CASES.find(x => x.id === sel.value); if (!c) return;
-    const tr = sel.closest('tr');
-    tr.querySelector('.points-text').value = c.points;
-    tr.querySelector('.follow-select').value = c.follow;
-    styleFollowSelect(tr.querySelector('.follow-select'));
-    const recSel = tr.querySelector('.rec-select');
-    const actSel = tr.querySelector('.action-select');
-    recSel.innerHTML = buildRecOptions(c.id);
-    actSel.innerHTML = buildActionOptions(c.id);
-    if (recSel.options.length) recSel.options[0].selected = true;
-    if (actSel.options.length) actSel.options[0].selected = true;
-    tr.querySelector('.rec-custom').classList.remove('show');
-    tr.querySelector('.rec-custom').value = '';
-    tr.querySelector('.action-custom').classList.remove('show');
-    tr.querySelector('.action-custom').value = '';
-    renderChips(recSel.closest('td'));
-    renderChips(actSel.closest('td'));
+  function onAttendeeChange(sel){
+    const td = sel.closest('td');
+    const custom = td.querySelector('.attendee-custom');
+    const isCustom = sel.value === CUSTOM.attendee.id;
+    custom.classList.toggle('show', isCustom);
+    if (!isCustom) custom.value = '';
     saveToStorage();
   }
-  function onRecChange(sel) {
+  function onMultiChange(sel, key){
     const td = sel.closest('td');
-    const custom = td.querySelector('.rec-custom');
-    const hasCustom = Array.from(sel.selectedOptions).some(o => o.value === CUSTOM_REC_ID);
-    custom.classList.toggle('show', hasCustom);
-    if (!hasCustom) custom.value = '';
-    renderChips(td); saveToStorage();
+    const custom = td.querySelector('.' + key + '-custom');
+    const hasCustom = Array.from(sel.selectedOptions).some(o => o.value === CUSTOM[key].id);
+    if (custom){
+      custom.classList.toggle('show', hasCustom);
+      if (!hasCustom) custom.value = '';
+    }
+    renderChips(td);
+    if (key === 'follow') styleFollowMulti(sel);
+    saveToStorage();
   }
-  function onActionChange(sel) {
-    const td = sel.closest('td');
-    const custom = td.querySelector('.action-custom');
-    const hasCustom = Array.from(sel.selectedOptions).some(o => o.value === CUSTOM_ACTION_ID);
-    custom.classList.toggle('show', hasCustom);
-    if (!hasCustom) custom.value = '';
-    renderChips(td); saveToStorage();
+  function styleFollowMulti(sel){
+    sel.classList.remove('follow-yes','follow-no','follow-progress');
+    const vals = Array.from(sel.selectedOptions).map(o => {
+      const item = (LISTS.follow||[]).find(x => x.id === o.value);
+      return item ? item.text : (o.value === CUSTOM.follow.id ? 'مخصص' : '');
+    });
+    if (vals.some(v => v.startsWith('نعم'))) sel.classList.add('follow-yes');
+    else if (vals.some(v => v.startsWith('لا'))) sel.classList.add('follow-no');
+    else if (vals.some(v => v.startsWith('حسب الحاجة'))) sel.classList.add('follow-progress');
   }
-  function renderChips(td) {
+  function renderChips(td){
     const sel = td.querySelector('select.multi-select');
     const chips = td.querySelector('.chips');
     if (!sel || !chips) return;
     chips.innerHTML = '';
     Array.from(sel.selectedOptions).forEach(o => {
-      if (o.value === CUSTOM_REC_ID || o.value === CUSTOM_ACTION_ID) return;
+      if (o.value.startsWith('__custom_')) return;
       const chip = document.createElement('span');
-      chip.className = 'chip'; chip.textContent = o.value;
+      chip.className = 'chip';
+      chip.textContent = o.textContent.replace(/^✎\s*/,'');
       chips.appendChild(chip);
     });
   }
-  function styleFollowSelect(sel) {
-    sel.classList.remove('follow-yes','follow-no','follow-progress');
-    if (sel.value === 'نعم') sel.classList.add('follow-yes');
-    else if (sel.value === 'لا') sel.classList.add('follow-no');
-    else if (sel.value === 'قيد المتابعة') sel.classList.add('follow-progress');
+
+  const LIST_TITLES = {
+    points: 'تعديل عبارات «أولاً: أبرز النقاط»',
+    rec: 'تعديل عبارات «ثانياً: التوصيات»',
+    follow: 'تعديل عبارات «ثالثاً: هل تتطلب متابعة؟»',
+    action: 'تعديل عبارات «رابعاً: الإجراء المطلوب / الإحالة»',
+    attendee: 'تعديل خيارات «من حضر الاجتماع»'
+  };
+
+  function openListEditor(key){
+    listEditorKey = key;
+    document.getElementById('listEditorTitle').textContent = LIST_TITLES[key] || 'تعديل العبارات';
+    const box = document.getElementById('listEditorList');
+    box.innerHTML = '';
+    (LISTS[key]||[]).forEach(o => addListEditorRow(o.id, o.text));
+    document.getElementById('listEditorModal').style.display = 'flex';
+  }
+  function addListEditorRow(id, text){
+    const box = document.getElementById('listEditorList');
+    const row = document.createElement('div');
+    row.className = 'list-editor-row';
+    row.dataset.id = id || '';
+    row.innerHTML = `
+      <input type="text" value="${escapeHtmlLocal(text||'')}" placeholder="نص العبارة...">
+      <button class="del" title="حذف" onclick="this.closest('.list-editor-row').remove()">✖</button>
+    `;
+    box.appendChild(row);
+  }
+  function closeListEditor(){ document.getElementById('listEditorModal').style.display = 'none'; listEditorKey = null; }
+
+  function saveListEditor(){
+    if (!listEditorKey) return;
+    const key = listEditorKey;
+    const rows = Array.from(document.querySelectorAll('#listEditorList .list-editor-row'));
+    const newList = rows.map(r => ({
+      id: r.dataset.id || listId(key),
+      text: clean(r.querySelector('input').value)
+    })).filter(o => o.text);
+    LISTS[key] = newList;
+
+    document.querySelectorAll('#tableBody tr').forEach(tr => {
+      const sel = tr.querySelector('.' + key + '-select');
+      if (!sel) return;
+      const selected = new Set(Array.from(sel.selectedOptions).map(o => o.value));
+      sel.innerHTML = buildMultiOptions(key);
+      Array.from(sel.options).forEach(o => { if (selected.has(o.value)) o.selected = true; });
+      renderChips(sel.closest('td'));
+      if (key === 'follow') styleFollowMulti(sel);
+    });
+
+    saveToStorage(); closeListEditor();
   }
 
-  /* ============ التخزين ============ */
-  function bindPersistence() {
+  function buildColsPanel(){
+    const panel = document.getElementById('colsPanel');
+    panel.innerHTML = '';
+    COLUMNS.forEach(c => {
+      if (c.always) return;
+      const lab = document.createElement('label');
+      lab.innerHTML = `<input type="checkbox" ${columnVisibility[c.key]?'checked':''} onchange="toggleColumn('${c.key}', this.checked)"> ${c.label}`;
+      panel.appendChild(lab);
+    });
+  }
+  function toggleColumnsPanel(btn){
+    const panel = document.getElementById('colsPanel');
+    const r = btn.getBoundingClientRect();
+    panel.classList.toggle('show');
+    if (panel.classList.contains('show')){
+      panel.style.top = (window.scrollY + r.bottom + 6) + 'px';
+      panel.style.left = (window.scrollX + r.left) + 'px';
+    }
+  }
+  document.addEventListener('click', e => {
+    const panel = document.getElementById('colsPanel');
+    if (!panel || !panel.classList.contains('show')) return;
+    if (panel.contains(e.target)) return;
+    if (e.target.closest('button') && e.target.closest('button').textContent.includes('الأعمدة')) return;
+    panel.classList.remove('show');
+  });
+
+  function toggleColumn(key, visible){
+    columnVisibility[key] = visible;
+    applyColumnVisibility();
+    saveToStorage();
+  }
+  function applyColumnVisibility(){
+    document.querySelectorAll('#tableHeadRow th').forEach(th => {
+      const k = th.dataset.col;
+      if (k) th.style.display = columnVisibility[k] === false ? 'none' : '';
+    });
+    document.querySelectorAll('#tableBody tr').forEach(tr => applyColumnVisibilityToRow(tr));
+    renumberRows();
+  }
+  function applyColumnVisibilityToRow(tr){
+    const map = {
+      num: '.col-num', class: '.col-class', student: '.col-student',
+      attendee: '.col-attendee', points: '.col-points', rec: '.col-rec',
+      follow: '.col-follow', action: '.col-action'
+    };
+    Object.keys(map).forEach(k => {
+      const cell = tr.querySelector(map[k]);
+      if (cell) cell.style.display = columnVisibility[k] === false ? 'none' : '';
+    });
+  }
+
+  function onGlobalSearchInput(input){
+    const box = document.getElementById('globalSearchResults');
+    const q = normalizeArabic(input.value);
+    if (!q || q.length < 1){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    const results = [];
+    studentsDB.forEach(s => {
+      if (normalizeArabic(s.name).includes(q)){
+        const c = classesDB.find(x => x.id === s.classId);
+        results.push({ name: s.name, classId: s.classId, className: c ? c.name : '' });
+      }
+    });
+    if (!results.length){
+      box.innerHTML = `<div class="sr-empty">لا توجد نتائج مطابقة.</div>`;
+    } else {
+      box.innerHTML = results.slice(0, 40).map(r =>
+        `<div class="sr-item" onclick="onSearchResultClick('${escapeHtmlLocal(r.classId)}','${escapeHtmlLocal(r.name)}')">
+           <span>${escapeHtmlLocal(r.name)}</span>
+           <span class="sr-cls">${escapeHtmlLocal(r.className)}</span>
+         </div>`).join('');
+    }
+    box.classList.add('show');
+  }
+
+  function onSearchResultClick(classId, name){
+    let foundTr = null;
+    document.querySelectorAll('#tableBody tr').forEach(tr => {
+      const cs = tr.querySelector('.class-select');
+      const ss = tr.querySelector('.student-select');
+      if (cs && ss && cs.value === classId && ss.value === name) foundTr = tr;
+    });
+    if (foundTr){
+      foundTr.classList.add('row-highlight');
+      foundTr.scrollIntoView({ behavior:'smooth', block:'center' });
+      setTimeout(()=>foundTr.classList.remove('row-highlight'), 2500);
+    } else {
+      addRow({ classId, name });
+      const rows = document.querySelectorAll('#tableBody tr');
+      const last = rows[rows.length-1];
+      if (last){
+        last.classList.add('row-highlight');
+        last.scrollIntoView({ behavior:'smooth', block:'center' });
+        setTimeout(()=>last.classList.remove('row-highlight'), 2500);
+      }
+    }
+    document.getElementById('globalSearchResults').classList.remove('show');
+    document.getElementById('globalSearch').value = '';
+  }
+
+  document.addEventListener('click', e => {
+    const box = document.getElementById('globalSearchResults');
+    const wrap = document.querySelector('.search-wrap');
+    if (box && !box.contains(e.target) && (!wrap || !wrap.contains(e.target))){
+      box.classList.remove('show');
+    }
+  });
+
+  function bindPersistence(){
     ['teacherName','subjectName','coordinatorName','classesListMeta','meetingDate'].forEach(id => {
       const el = document.getElementById(id);
-      if (el) { el.addEventListener('input', saveToStorage); el.addEventListener('change', saveToStorage); }
+      if (el){ el.addEventListener('input', saveToStorage); el.addEventListener('change', saveToStorage); }
     });
     const tb = document.getElementById('tableBody');
     tb.addEventListener('input', saveToStorage);
     tb.addEventListener('change', saveToStorage);
   }
-  function collectRows() {
+
+  function collectRows(){
     return Array.from(document.querySelectorAll('#tableBody tr')).map(tr => {
+      const ptsSel = tr.querySelector('.points-select');
       const recSel = tr.querySelector('.rec-select');
       const actSel = tr.querySelector('.action-select');
+      const folSel = tr.querySelector('.follow-select');
+      const attSel = tr.querySelector('.attendee-select');
       return {
         classId: tr.querySelector('.class-select').value,
-        name: tr.querySelector('.student-name').value,
-        attendee: tr.querySelector('.attendee-select').value,
-        caseId: tr.querySelector('.case-select').value,
-        points: tr.querySelector('.points-text').value,
-        recs: Array.from(recSel.selectedOptions).map(o => o.value).filter(v => v !== CUSTOM_REC_ID),
+        name: tr.querySelector('.student-select').value,
+        attendee: attSel.value,
+        attendeeCustom: tr.querySelector('.attendee-custom').value,
+        points: Array.from(ptsSel.selectedOptions).map(o => o.value).filter(v => !v.startsWith('__custom_')),
+        pointsCustom: tr.querySelector('.points-custom').value,
+        recs: Array.from(recSel.selectedOptions).map(o => o.value).filter(v => !v.startsWith('__custom_')),
         recCustom: tr.querySelector('.rec-custom').value,
-        actions: Array.from(actSel.selectedOptions).map(o => o.value).filter(v => v !== CUSTOM_ACTION_ID),
-        actionCustom: tr.querySelector('.action-custom').value,
-        follow: tr.querySelector('.follow-select').value,
-        notes: tr.querySelector('.notes-text')?.value || ''
+        follow: Array.from(folSel.selectedOptions).map(o => o.value).filter(v => !v.startsWith('__custom_')),
+        followCustom: tr.querySelector('.follow-custom').value,
+        actions: Array.from(actSel.selectedOptions).map(o => o.value).filter(v => !v.startsWith('__custom_')),
+        actionCustom: tr.querySelector('.action-custom').value
       };
     });
   }
-  function saveToStorage() {
+
+  function saveToStorage(){
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        version: 8,
+        lists: listsToExport(),
         classes: classesDB,
         students: studentsDB,
+        columns: columnVisibility,
         meta: {
           teacherName: document.getElementById('teacherName').value,
           subjectName: document.getElementById('subjectName').value,
@@ -1008,37 +1161,58 @@
       }));
     } catch(e) { console.warn(e); }
   }
-  function loadFromStorage() {
+
+  function loadFromStorage(){
     try {
       const raw = localStorage.getItem(STORAGE_KEY); if (!raw) return;
       const d = JSON.parse(raw);
+      if (d.lists){
+        Object.keys(LISTS).forEach(k => {
+          if (Array.isArray(d.lists[k]) && d.lists[k].length){
+            LISTS[k] = d.lists[k].map(o => ({ id: o.id || listId(k), text: o.text }));
+          }
+        });
+      }
       if (Array.isArray(d.classes)) classesDB = d.classes;
       if (Array.isArray(d.students)) studentsDB = d.students;
+      if (d.columns && typeof d.columns === 'object') columnVisibility = d.columns;
       if (d.meta) ['teacherName','subjectName','coordinatorName','classesListMeta','meetingDate'].forEach(k => {
         const el = document.getElementById(k);
         if (el && d.meta[k] != null) el.value = d.meta[k];
       });
-      if (Array.isArray(d.rows) && d.rows.length) {
+      if (Array.isArray(d.rows) && d.rows.length){
         document.getElementById('tableBody').innerHTML = '';
         d.rows.forEach(r => addRow(r));
       }
     } catch(e) { console.warn(e); }
   }
 
-  function refreshStudentSuggestions(tr) { /* لا حاجة، الاقتراحات تأتي عبر datalist */ }
-  function refreshAllStudentSelects() { /* الأسماء مربوطة بـ datalist، لذا لا إجراء */ }
-  function updateClassSelectsInTable() {
-    document.querySelectorAll('#tableBody tr').forEach(tr => {
-      const cs = tr.querySelector('.class-select');
-      if (!cs) return;
-      const cur = cs.value;
-      cs.innerHTML = `<option value="">— اختر الفصل —</option>` +
-        classesDB.map(c => `<option value="${c.id}" ${c.id===cur?'selected':''}>${escapeHtmlLocal(c.name)}</option>`).join('');
-    });
+  function resetAll(){
+    if (!confirm('هل تريد تصفير جميع البيانات؟ سيتم حذف كل الصفوف والفصول والطلاب والبيانات الوصفية وإعادة القوائم الافتراضية. لا يمكن التراجع!')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    classesDB = [];
+    studentsDB = [];
+    buildDefaultLists();
+    columnVisibility = {};
+    COLUMNS.forEach(c => columnVisibility[c.key] = true);
+    ['teacherName','coordinatorName','classesListMeta'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('subjectName').selectedIndex = 0;
+    document.getElementById('meetingDate').value = 'الخميس، 3 ديسمبر 2026م';
+    document.getElementById('tableBody').innerHTML = '';
+    ['رابع أ','رابع ب','رابع ج','رابع د','خامس أ','خامس ب','خامس ج','سادس أ','سادس ب','سادس ج']
+      .forEach(name => classesDB.push({ id: uid(), name }));
+    for (let i=0;i<10;i++) addRow();
+    renderClassesBar(); updateBadges(); buildColsPanel(); applyColumnVisibility();
+    saveToStorage();
+    alert('تم تصفير جميع البيانات بنجاح.');
   }
 
-  /* ============ تصدير Excel ============ */
-  function exportToExcel() {
+  function listTextById(key, id){
+    const it = (LISTS[key]||[]).find(o => o.id === id);
+    return it ? it.text : '';
+  }
+
+  function exportToExcel(){
     const wb = XLSX.utils.book_new();
     if (!wb.Workbook) wb.Workbook = {};
     wb.Workbook.Views = [{ RTL:true }];
@@ -1057,69 +1231,81 @@
       alignment:{horizontal:"center",vertical:"center",wrapText:true},
       border:{ top:{style:"thin",color:{rgb:"123D62"}}, bottom:{style:"thin",color:{rgb:"123D62"}},
         left:{style:"thin",color:{rgb:"123D62"}}, right:{style:"thin",color:{rgb:"123D62"}} } };
-    const sFoot = { font:{name:"Cairo",sz:10,bold:true,color:{rgb:"34556B"}}, fill:{fgColor:{rgb:"F0F5F8"}}, alignment:{horizontal:"right",vertical:"center"} };
+    const sFoot = { font:{name:"Cairo",sz:10,bold:true,color:{rgb:"34556B"}}, fill:{fgColor:{rgb:"F0F5F8"}}, alignment:{horizontal:"right",vertical:"center",wrapText:true} };
 
     const ws = [];
-    ws.push([{v:"اجتماع أولياء الأمور | سجل الحضور وتوثيق المقابلات",s:sTitle},"","","","","","","","","",""]);
-    ws.push([{v:meta.date,s:sSub},"","","","","","","","","",""]);
-    ws.push(["","","","","","","","","","",""]);
-    ws.push([{v:"اسم المعلم / المعلمة",s:sLabel},{v:meta.teacher,s:sVal},"","",
-             {v:"المادة الدراسية",s:sLabel},{v:meta.subject,s:sVal},"","",
-             {v:"رئيس القسم / المنسق",s:sLabel},{v:meta.coordinator,s:sVal},""]);
-    ws.push([{v:"الصفوف / الشعب",s:sLabel},{v:meta.classes,s:sVal},"","","","","","","","",""]);
-    ws.push(["","","","","","","","","","",""]);
-    const headers = ["م","الفصل / الشعبة","اسم الطالب / الطالبة","من حضر اللقاء",
-      "ملاحظة اللقاء","ما تم الحديث عنه","التوصيات المتفق عليها","هل يلزم متابعة؟","الإجراء المتفق عليه","ملاحظات إضافية"];
+    ws.push([{v:"اجتماع أولياء الأمور | سجل الحضور وتوثيق المقابلات",s:sTitle},"","","","","","",""]);
+    ws.push([{v:meta.date,s:sSub},"","","","","","",""]);
+    ws.push(["","","","","","","",""]);
+    ws.push([{v:"اسم المعلم / المعلمة",s:sLabel},{v:meta.teacher,s:sVal},"",
+             {v:"المادة الدراسية",s:sLabel},{v:meta.subject,s:sVal},""]);
+    ws.push([{v:"رئيس القسم / المنسق",s:sLabel},{v:meta.coordinator,s:sVal},"",
+             {v:"الصفوف / الشعب",s:sLabel},{v:meta.classes,s:sVal},""]);
+    ws.push(["","","","","","","",""]);
+
+    const headers = ["م","اسم الطالب / الطالبة","الصف / الشعبة","من حضر الاجتماع",
+      "أولاً: أبرز النقاط التي تمت مناقشتها","ثانياً: التوصيات المتفق عليها",
+      "ثالثاً: هل تتطلب متابعة؟","رابعاً: الإجراء المطلوب / الإحالة"];
     ws.push(headers.map(h => ({v:h,s:sHead})));
 
     const filled = collectRows().filter(r =>
-      r.name || r.points || (r.recs && r.recs.length) || (r.actions && r.actions.length) || r.recCustom || r.actionCustom || r.notes);
+      r.name || (r.points && r.points.length) || (r.recs && r.recs.length) ||
+      (r.actions && r.actions.length) || (r.follow && r.follow.length) ||
+      r.pointsCustom || r.recCustom || r.actionCustom || r.followCustom ||
+      r.attendeeCustom || r.attendee);
+
     const total = Math.max(filled.length, 20);
     const heights = [{hpt:32},{hpt:26},{hpt:14},{hpt:25},{hpt:25},{hpt:14},{hpt:40}];
 
-    for (let i=0;i<total;i++) {
-      const it = filled[i] || { classId:"",name:"",attendee:"",caseId:"",points:"",
-        recs:[],recCustom:"",actions:[],actionCustom:"",follow:"",notes:"" };
-      const rn = i + 8;
+    for (let i=0;i<total;i++){
+      const it = filled[i] || { classId:"",name:"",attendee:"",attendeeCustom:"",
+        points:[],pointsCustom:"",recs:[],recCustom:"",follow:[],followCustom:"",
+        actions:[],actionCustom:"" };
       const rf = (i%2===1) ? {fgColor:{rgb:"F8FBFD"}} : {fgColor:{rgb:"FFFFFF"}};
       const b = { top:{style:"thin",color:{rgb:"CBD8E2"}},bottom:{style:"thin",color:{rgb:"CBD8E2"}},
         left:{style:"thin",color:{rgb:"CBD8E2"}},right:{style:"thin",color:{rgb:"CBD8E2"}} };
       const sC = { font:{name:"Cairo",sz:10,color:{rgb:"1A2530"}}, fill:rf, alignment:{horizontal:"center",vertical:"center",wrapText:true}, border:b };
       const sR = { font:{name:"Cairo",sz:10,color:{rgb:"1A2530"}}, fill:rf, alignment:{horizontal:"right",vertical:"center",wrapText:true}, border:b };
-      let sF = {...sC};
-      if (it.follow === "نعم") sF = { font:{name:"Cairo",sz:10,bold:true,color:{rgb:"A93226"}}, fill:{fgColor:{rgb:"FDEDEC"}}, alignment:{horizontal:"center",vertical:"center"}, border:b };
-      else if (it.follow === "لا") sF = { font:{name:"Cairo",sz:10,bold:true,color:{rgb:"1E8449"}}, fill:{fgColor:{rgb:"EAFAF1"}}, alignment:{horizontal:"center",vertical:"center"}, border:b };
-      else if (it.follow === "قيد المتابعة") sF = { font:{name:"Cairo",sz:10,bold:true,color:{rgb:"B9770E"}}, fill:{fgColor:{rgb:"FEF5E7"}}, alignment:{horizontal:"center",vertical:"center"}, border:b };
 
       const cls = classesDB.find(c => c.id === it.classId);
-      const caseLabel = (CASES.find(c => c.id === it.caseId) || {}).label || "";
-      const recsText = [...(it.recs||[]), it.recCustom].filter(Boolean).join(" • ");
-      const actionsText = [...(it.actions||[]), it.actionCustom].filter(Boolean).join(" • ");
+      const attendeeText = it.attendee === CUSTOM.attendee.id
+        ? (it.attendeeCustom || '')
+        : listTextById('attendee', it.attendee);
+      const pointsText = [...(it.points||[]).map(id => listTextById('points', id)), it.pointsCustom].filter(Boolean).join(" • ");
+      const recsText = [...(it.recs||[]).map(id => listTextById('rec', id)), it.recCustom].filter(Boolean).join(" • ");
+      const actionsText = [...(it.actions||[]).map(id => listTextById('action', id)), it.actionCustom].filter(Boolean).join(" • ");
+      const followText = [...(it.follow||[]).map(id => listTextById('follow', id)), it.followCustom].filter(Boolean).join(" • ");
 
       ws.push([
-        { t:"n", f:`IF(C${rn}="","",ROW()-7)`, v: it.name ? (i+1) : "", s:sC },
+        { t:"n", f:`IF(B${i+8}="","",ROW()-7)`, v: it.name ? (i+1) : "", s:sC },
+        { v:it.name, s:sR },
         { v:cls ? cls.name : "", s:sC },
-        { v:it.name, s:sR }, { v:it.attendee, s:sC },
-        { v:caseLabel, s:sR }, { v:it.points, s:sR }, { v:recsText, s:sR },
-        { v:it.follow, s:sF }, { v:actionsText, s:sR },
-        { v:it.notes || "", s:sR }
+        { v:attendeeText, s:sC },
+        { v:pointsText, s:sR },
+        { v:recsText, s:sR },
+        { v:followText, s:sR },
+        { v:actionsText, s:sR }
       ]);
-      heights.push({hpt:40});
+      heights.push({hpt:50});
     }
 
-    ws.push(["","","","","","","","","","",""]); heights.push({hpt:14});
+    ws.push(["","","","","","","",""]); heights.push({hpt:14});
     const fIdx = ws.length;
-    ws.push([{v:"وثيقة عمل تربوية — تُدوّن فيها الملاحظات بصياغة موضوعية بنّاءة، وتُحفظ بسرية بين المدرسة والأسرة.",s:sFoot},"","","","","","","","","",""]);
+    ws.push([{v:"خامساً: ملاحظات المعلم / نتائج المتابعة — تُترك هذه الخانة للكتابة الحرة، لتسجيل الملاحظات الخاصة بالطالب ونتائج تنفيذ التوصيات ومدى التحسن في المهارات المستهدفة.",s:sFoot},"","","","","","",""]);
+    heights.push({hpt:34});
+    const fIdx2 = ws.length;
+    ws.push([{v:"وثيقة عمل تربوية — تُدوّن فيها الملاحظات بصياغة موضوعية بنّاءة، وتُحفظ بسرية بين المدرسة والأسرة.",s:sFoot},"","","","","","",""]);
     heights.push({hpt:30});
 
     const sheet = XLSX.utils.aoa_to_sheet(ws);
     sheet["!merges"] = [
-      {s:{r:0,c:0},e:{r:0,c:10}}, {s:{r:1,c:0},e:{r:1,c:10}},
-      {s:{r:3,c:1},e:{r:3,c:2}}, {s:{r:3,c:5},e:{r:3,c:8}},
-      {s:{r:4,c:1},e:{r:4,c:10}},
-      {s:{r:fIdx,c:0},e:{r:fIdx,c:10}}
+      {s:{r:0,c:0},e:{r:0,c:7}}, {s:{r:1,c:0},e:{r:1,c:7}},
+      {s:{r:3,c:1},e:{r:3,c:2}}, {s:{r:3,c:4},e:{r:3,c:5}},
+      {s:{r:4,c:1},e:{r:4,c:2}}, {s:{r:4,c:4},e:{r:4,c:7}},
+      {s:{r:fIdx,c:0},e:{r:fIdx,c:7}},
+      {s:{r:fIdx2,c:0},e:{r:fIdx2,c:7}}
     ];
-    sheet["!cols"] = [{wch:7},{wch:14},{wch:32},{wch:16},{wch:26},{wch:40},{wch:42},{wch:14},{wch:32},{wch:30}];
+    sheet["!cols"] = [{wch:7},{wch:28},{wch:14},{wch:16},{wch:46},{wch:46},{wch:32},{wch:46}];
     sheet["!rows"] = heights;
 
     XLSX.utils.book_append_sheet(wb, sheet, "Meeting Record");
@@ -1128,6 +1314,7 @@
 
   window.addRow = addRow;
   window.deleteRow = deleteRow;
+  window.resetAll = resetAll;
   window.openAddClassModal = openAddClassModal;
   window.editClass = editClass;
   window.closeClassModal = closeClassModal;
@@ -1142,15 +1329,18 @@
   window.closePasteModal = closePasteModal;
   window.processPastedStudents = processPastedStudents;
   window.exportToExcel = exportToExcel;
-  window.onStudentSearch = onStudentSearch;
-  window.onStudentKey = onStudentKey;
-  window.pickStudent = pickStudent;
   window.onRowClassChange = onRowClassChange;
-  window.onCaseChange = onCaseChange;
-  window.onRecChange = onRecChange;
-  window.onActionChange = onActionChange;
-  window.styleFollowSelect = styleFollowSelect;
-  window.onStudentSelect = onStudentSelect;
+  window.onRowStudentSearch = onRowStudentSearch;
+  window.onAttendeeChange = onAttendeeChange;
+  window.onMultiChange = onMultiChange;
+  window.openListEditor = openListEditor;
+  window.closeListEditor = closeListEditor;
+  window.addListEditorRow = addListEditorRow;
+  window.saveListEditor = saveListEditor;
+  window.toggleColumnsPanel = toggleColumnsPanel;
+  window.toggleColumn = toggleColumn;
+  window.onGlobalSearchInput = onGlobalSearchInput;
+  window.onSearchResultClick = onSearchResultClick;
 </script>
 </body>
 </html>
